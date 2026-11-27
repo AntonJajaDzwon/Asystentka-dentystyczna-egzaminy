@@ -1,0 +1,3266 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>MED.01 Pro – Asystentka Stomatologiczna</title>
+
+  <!-- KLUCZOWE META TAGI DLA NATYWNEGO TRYBU iOS PWA STANDALONE -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MED.01 Pro" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="theme-color" content="#F2F2F7" id="themeColorMeta" />
+  <meta name="description" content="Aplikacja iOS PWA Standalone do nauki do egzaminu zawodowego MED.01 (Asystentka stomatologiczna) z bazą CKE, dziennikiem błędów i notatkami." />
+
+  <!-- Bezpośrednie linki ikon PNG 180x180 (bez manifestu blob:, który wymusza pasek adresu w iOS Safari) -->
+  <link rel="apple-touch-icon" sizes="180x180" id="dynamicAppleIcon" href="" />
+  <link rel="icon" type="image/png" sizes="180x180" id="dynamicFavicon" href="" />
+
+  <!-- SYNCHRONICZNE GENEROWANIE IKONY ZĄBKA (PNG 180x180) DLA EKRANU GŁÓWNEGO iOS -->
+  <script>
+    (function generateIosPwaIconSync() {
+      try {
+        function renderToothIconPng(size) {
+          var canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          var ctx = canvas.getContext('2d');
+          if (!ctx) return '';
+
+          var scale = size / 512;
+          ctx.save();
+          ctx.scale(scale, scale);
+
+          // 1. Pełne tło (iOS samo przycina ikonę do squircle) z gradientem medycznym
+          var bgGrad = ctx.createLinearGradient(0, 0, 512, 512);
+          bgGrad.addColorStop(0, '#007AFF');
+          bgGrad.addColorStop(0.55, '#009EFF');
+          bgGrad.addColorStop(1, '#00C6FF');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, 512, 512);
+
+          // 2. Subtelny blask u góry po lewej dla głębi iOS
+          var glowGrad = ctx.createRadialGradient(130, 110, 20, 180, 150, 340);
+          glowGrad.addColorStop(0, 'rgba(255, 255, 255, 0.28)');
+          glowGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = glowGrad;
+          ctx.fillRect(0, 0, 512, 512);
+
+          // 3. Delikatny pierścień w tle
+          ctx.beginPath();
+          ctx.arc(256, 256, 188, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+          ctx.lineWidth = 10;
+          ctx.stroke();
+
+          // 4. Elegancki biały ząbek z subtelnym cieniem
+          ctx.save();
+          ctx.shadowColor = 'rgba(0, 48, 120, 0.28)';
+          ctx.shadowBlur = 26;
+          ctx.shadowOffsetX = 0;
+          ctx.shadowOffsetY = 14;
+
+          ctx.beginPath();
+          ctx.moveTo(256, 146);
+          ctx.bezierCurveTo(222, 146, 198, 124, 162, 130);
+          ctx.bezierCurveTo(116, 138, 102, 184, 110, 238);
+          ctx.bezierCurveTo(118, 286, 134, 326, 148, 376);
+          ctx.bezierCurveTo(156, 404, 174, 418, 192, 414);
+          ctx.bezierCurveTo(212, 410, 222, 374, 232, 344);
+          ctx.bezierCurveTo(239, 322, 246, 314, 256, 314);
+          ctx.bezierCurveTo(266, 314, 273, 322, 280, 344);
+          ctx.bezierCurveTo(290, 374, 300, 410, 320, 414);
+          ctx.bezierCurveTo(338, 418, 356, 404, 364, 376);
+          ctx.bezierCurveTo(378, 326, 394, 286, 402, 238);
+          ctx.bezierCurveTo(410, 184, 396, 138, 350, 130);
+          ctx.bezierCurveTo(314, 124, 290, 146, 256, 146);
+          ctx.closePath();
+
+          var toothGrad = ctx.createLinearGradient(140, 130, 370, 415);
+          toothGrad.addColorStop(0, '#FFFFFF');
+          toothGrad.addColorStop(0.75, '#F5FBFF');
+          toothGrad.addColorStop(1, '#DCEEFF');
+          ctx.fillStyle = toothGrad;
+          ctx.fill();
+          ctx.restore();
+
+          // 5. Delikatny błysk na koronie ząbka
+          ctx.beginPath();
+          ctx.moveTo(152, 170);
+          ctx.quadraticCurveTo(138, 200, 144, 234);
+          ctx.strokeStyle = 'rgba(0, 122, 255, 0.14)';
+          ctx.lineWidth = 10;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+
+          // 6. Minimalistyczny medyczny akcent (plakietka z krzyżykiem)
+          ctx.save();
+          ctx.shadowColor = 'rgba(0, 60, 130, 0.25)';
+          ctx.shadowBlur = 14;
+          ctx.shadowOffsetY = 6;
+          ctx.beginPath();
+          ctx.arc(374, 136, 46, 0, Math.PI * 2);
+          ctx.fillStyle = '#34C759';
+          ctx.fill();
+          ctx.lineWidth = 8;
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.stroke();
+          ctx.restore();
+
+          // Biały krzyżyk medyczny
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          if (ctx.roundRect) {
+            ctx.roundRect(366, 114, 16, 44, 5);
+            ctx.roundRect(352, 128, 44, 16, 5);
+          } else {
+            ctx.rect(366, 114, 16, 44);
+            ctx.rect(352, 128, 44, 16);
+          }
+          ctx.fill();
+
+          ctx.restore();
+          return canvas.toDataURL('image/png');
+        }
+
+        var icon180 = renderToothIconPng(180);
+        if (icon180) {
+          var appleLink = document.getElementById('dynamicAppleIcon');
+          var favLink = document.getElementById('dynamicFavicon');
+          if (appleLink) appleLink.setAttribute('href', icon180);
+          if (favLink) favLink.setAttribute('href', icon180);
+        }
+      } catch (err) {
+        console.warn('Błąd generowania ikony PWA:', err);
+      }
+    })();
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            iosBg: '#F2F2F7',
+            iosBgDark: '#000000',
+            iosCard: '#FFFFFF',
+            iosCardDark: '#1C1C1E',
+            iosElevatedDark: '#2C2C2E',
+            iosBlue: '#007AFF',
+            iosBlueDark: '#0A84FF',
+            iosCyan: '#00C6FF',
+            iosGreen: '#34C759',
+            iosGreenDark: '#30D158',
+            iosRed: '#FF3B30',
+            iosRedDark: '#FF453A',
+            iosOrange: '#FF9500',
+            iosOrangeDark: '#FF9F0A',
+            iosGray: '#8E8E93',
+          },
+          fontFamily: {
+            ios: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', '"Helvetica Neue"', 'Inter', 'sans-serif'],
+          },
+          borderRadius: {
+            ios: '18px',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Bezpieczne obszary iPhone (Dynamic Island / Notch / Home Indicator / Landscape Edges) */
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      height: 100dvh;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      overscroll-behavior-y: none;
+      touch-action: manipulation;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* BLOKADA PRZYPADKOWEGO ZOOMU NA iOS: touch-action + obowiązkowe 16px na polach formularzy */
+    button, input, textarea, select, a, label {
+      touch-action: manipulation;
+    }
+
+    input, textarea, select {
+      font-size: 16px !important;
+      line-height: 1.45;
+    }
+
+    /* Dedykowany kontener płynnego przewijania iOS bez rozciągania pod paskiem statusu */
+    .ios-scroll {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+    }
+
+    /* Półprzezroczysty efekt szkła iOS (Glassmorphism) */
+    .ios-glass {
+      background: rgba(249, 249, 251, 0.84);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+    }
+
+    .dark .ios-glass {
+      background: rgba(24, 24, 26, 0.84);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+    }
+
+    /* Obsługa Dynamic Island / Notch dla nagłówka */
+    .ios-header-safe {
+      padding-top: calc(var(--safe-top) + 12px);
+      padding-left: calc(var(--safe-left) + 16px);
+      padding-right: calc(var(--safe-right) + 16px);
+    }
+
+    /* Obsługa Home Indicator dla dolnego paska nawigacji (Tab Bar) */
+    .ios-tabbar-safe {
+      padding-bottom: calc(var(--safe-bottom) + 8px);
+      padding-left: calc(var(--safe-left) + 8px);
+      padding-right: calc(var(--safe-right) + 8px);
+    }
+
+    .ios-content-pad-x {
+      padding-left: calc(var(--safe-left) + 16px);
+      padding-right: calc(var(--safe-right) + 16px);
+    }
+
+    /* Ukrywanie paska przewijania dla chipsów kategorii */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Natywny przełącznik iOS (UISwitch) */
+    .ios-switch {
+      position: relative;
+      width: 51px;
+      height: 31px;
+      border-radius: 9999px;
+      transition: background-color 0.25s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .ios-switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 27px;
+      height: 27px;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15), 0 1px 1px rgba(0, 0, 0, 0.16);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .ios-switch[data-checked="true"] {
+      background-color: #34C759;
+    }
+    .dark .ios-switch[data-checked="true"] {
+      background-color: #30D158;
+    }
+    .ios-switch[data-checked="true"] .ios-switch-thumb {
+      transform: translateX(20px);
+    }
+
+    /* Animacje płynnych przejść */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-ios-in {
+      animation: fadeSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes toastDrop {
+      from { opacity: 0; transform: translate(-50%, -18px) scale(0.95); }
+      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    .animate-toast {
+      animation: toastDrop 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Subtelny efekt wciśnięcia przycisku iOS */
+    .ios-tap {
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .ios-tap:active {
+      transform: scale(0.97);
+      opacity: 0.86;
+    }
+
+    /* Widok standalone PWA zawsze na 100% ekranu bez ramki desktopowej */
+    @media all and (display-mode: standalone) {
+      body {
+        background-color: #F2F2F7 !important;
+      }
+      .dark body, html.dark body {
+        background-color: #000000 !important;
+      }
+      #appShell {
+        max-width: 100% !important;
+        height: 100dvh !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-iosBg dark:bg-iosBgDark sm:bg-slate-200 sm:dark:bg-zinc-950 text-black dark:text-white selection:bg-iosBlue/20 flex items-center justify-center">
+
+  <!-- Główny kontener aplikacji: pełny 100dvh na iPhonie, elegancka ramka 460px na desktopie -->
+  <div id="appShell" class="relative w-full max-w-[460px] h-[100dvh] sm:h-[calc(100dvh-2rem)] sm:rounded-[38px] sm:shadow-2xl sm:border sm:border-black/10 dark:sm:border-white/10 bg-iosBg dark:bg-iosBgDark flex flex-col overflow-hidden">
+
+    <!-- Pływający Toast Powiadomień iOS (uwzględnia Dynamic Island / Notch) -->
+    <div id="toastContainer" style="top: calc(var(--safe-top) + 12px);" class="fixed left-1/2 -translate-x-1/2 z-[100] pointer-events-none hidden w-[90%] max-w-[380px]"></div>
+
+    <!-- ========================================================== -->
+    <!-- GŁÓWNY WIDOK ZAKŁADEK (START / BŁĘDY I NOTATKI / BAZA / STATY) -->
+    <!-- ========================================================== -->
+    <div id="mainAppContainer" class="flex-1 flex flex-col min-h-0 overflow-hidden">
+
+      <!-- Górny pasek nawigacji (Glassmorphism pod Dynamic Island / Notch) -->
+      <header class="flex-shrink-0 z-30 ios-glass ios-header-safe pb-2.5 border-b border-black/[0.06] dark:border-white/[0.08]">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <!-- Miniaturowe logo w nagłówku (spójne z dużym logo na ekranie głównym) -->
+            <div class="w-8 h-8 rounded-[10px] bg-gradient-to-br from-[#007AFF] to-[#00C6FF] flex items-center justify-center shadow-sm flex-shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M32 16C26.5 16 22.8 12.6 17.2 13.6C10.2 14.8 8 22 9.4 30.2C10.6 37.6 13.2 44 15.4 51.6C16.6 55.8 19.4 58 22.2 57.4C25.2 56.8 26.8 51.2 28.4 46.6C29.4 43.2 30.5 42 32 42C33.5 42 34.6 43.2 35.6 46.6C37.2 51.2 38.8 56.8 41.8 57.4C44.6 58 47.4 55.8 48.6 51.6C50.8 44 53.4 37.6 54.6 30.2C56 22 53.8 14.8 46.8 13.6C41.2 12.6 37.5 16 32 16Z" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h1 id="headerTitle" class="text-[20px] font-bold tracking-tight leading-tight truncate">MED.01 Pro</h1>
+              <p id="headerSubtitle" class="text-[11px] text-iosGray font-medium leading-none mt-0.5 truncate">Asystentka Stomatologiczna</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 flex-shrink-0">
+            <!-- Przełącznik trybu jasnego / ciemnego -->
+            <button id="themeToggleBtn" type="button" aria-label="Przełącz motyw jasny lub ciemny" class="ios-tap w-9 h-9 rounded-full bg-black/[0.05] dark:bg-white/[0.1] flex items-center justify-center text-black dark:text-amber-300">
+              <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+              </svg>
+              <svg class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dedykowany obszar płynnego przewijania iOS -->
+      <main id="tabScrollContainer" class="flex-1 ios-scroll ios-content-pad-x pt-4 pb-6">
+        <div id="tabContent" class="space-y-4">
+          <!-- Zawartość renderowana przez JS -->
+        </div>
+      </main>
+
+      <!-- Dolny pasek nawigacji iOS (Tab Bar z obsługą Home Indicator) -->
+      <nav aria-label="Główna nawigacja" class="flex-shrink-0 z-30 ios-glass ios-tabbar-safe pt-2 border-t border-black/[0.08] dark:border-white/[0.1]">
+        <div class="grid grid-cols-5 gap-0.5">
+          <!-- Zakładka 1: Start -->
+          <button type="button" data-tab="learn" class="tab-btn ios-tap flex flex-col items-center justify-center py-1 rounded-xl text-iosBlue dark:text-iosBlueDark">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955a1.126 1.126 0 011.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75" />
+            </svg>
+            <span class="text-[10px] font-semibold mt-0.5">Start</span>
+          </button>
+
+          <!-- Zakładka 2: Szybki Trening / Quiz -->
+          <button type="button" data-tab="quiz" class="tab-btn ios-tap flex flex-col items-center justify-center py-1 rounded-xl text-iosGray">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+            </svg>
+            <span class="text-[10px] font-semibold mt-0.5">Trening</span>
+          </button>
+
+          <!-- Zakładka 3: Błędy i Notatki -->
+          <button type="button" data-tab="mistakes" class="tab-btn ios-tap relative flex flex-col items-center justify-center py-1 rounded-xl text-iosGray">
+            <div class="relative">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+              </svg>
+              <span id="mistakesTabBadge" class="hidden absolute -top-1.5 -right-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-iosRed dark:bg-iosRedDark text-white text-[10px] font-bold flex items-center justify-center shadow-sm">0</span>
+            </div>
+            <span class="text-[10px] font-semibold mt-0.5">Błędy</span>
+          </button>
+
+          <!-- Zakładka 4: Baza -->
+          <button type="button" data-tab="database" class="tab-btn ios-tap flex flex-col items-center justify-center py-1 rounded-xl text-iosGray">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
+            <span class="text-[10px] font-semibold mt-0.5">Baza</span>
+          </button>
+
+          <!-- Zakładka 5: Statystyki -->
+          <button type="button" data-tab="stats" class="tab-btn ios-tap flex flex-col items-center justify-center py-1 rounded-xl text-iosGray">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+            </svg>
+            <span class="text-[10px] font-semibold mt-0.5">Statystyki</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PEŁNOEKRANOWY WIDOK SESJI QUIZU / EGZAMINU -->
+    <!-- ========================================== -->
+    <div id="sessionContainer" class="hidden flex-1 flex flex-col min-h-0 overflow-hidden bg-iosBg dark:bg-iosBgDark z-40">
+      <!-- Renderowany dynamicznie podczas sesji -->
+    </div>
+
+    <!-- ========================================== -->
+    <!-- NATYWNY MODAL iOS (UIAlertController)      -->
+    <!-- ========================================== -->
+    <div id="iosModalOverlay" class="hidden fixed inset-0 z-[90] bg-black/45 backdrop-blur-[3px] flex items-center justify-center p-6">
+      <div id="iosModalBox" class="w-full max-w-[320px] rounded-[20px] bg-white/95 dark:bg-[#2C2C2E]/95 backdrop-blur-xl shadow-2xl overflow-hidden animate-ios-in">
+        <!-- Treść modalu generowana w JS -->
+      </div>
+    </div>
+
+    <!-- Dolny arkusz mapy pytań w symulacji egzaminu CKE -->
+    <div id="examNavSheetOverlay" class="hidden fixed inset-0 z-[80] bg-black/45 backdrop-blur-[2px] flex items-end justify-center">
+      <div id="examNavSheet" style="padding-bottom: calc(var(--safe-bottom) + 20px);" class="w-full max-w-[460px] max-h-[78dvh] rounded-t-[26px] bg-iosCard dark:bg-iosCardDark p-5 ios-scroll shadow-2xl animate-ios-in">
+        <!-- Siatka pytań 1-40 -->
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- LOGIKA APLIKACJI I BAZA 50 PYTAŃ EGZAMINACYJNYCH MED.01    -->
+  <!-- ========================================================= -->
+  <script>
+    'use strict';
+
+    /* =====================================================================
+       1. STAŁE KATEGORII I PEŁNA BAZA STARTOWA (50 AUTENTYCZNYCH PYTAŃ CKE)
+       ===================================================================== */
+    const CATEGORIES = [
+      'Anatomia i systemy oznaczania',
+      'Instrumentarium',
+      'Materiały i leki',
+      'Dekontaminacja i BHP',
+      'Ergonomia i praca na 4 ręce'
+    ];
+
+    const CATEGORY_SHORT = {
+      'Anatomia i systemy oznaczania': 'Anatomia',
+      'Instrumentarium': 'Instrumentarium',
+      'Materiały i leki': 'Materiały i leki',
+      'Dekontaminacja i BHP': 'Dekontaminacja i BHP',
+      'Ergonomia i praca na 4 ręce': 'Ergonomia 4 ręce'
+    };
+
+    const CATEGORY_COLORS = {
+      'Anatomia i systemy oznaczania': 'bg-blue-500/12 text-blue-600 dark:text-blue-400',
+      'Instrumentarium': 'bg-purple-500/12 text-purple-600 dark:text-purple-400',
+      'Materiały i leki': 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-400',
+      'Dekontaminacja i BHP': 'bg-rose-500/12 text-rose-600 dark:text-rose-400',
+      'Ergonomia i praca na 4 ręce': 'bg-amber-500/12 text-amber-600 dark:text-amber-400'
+    };
+
+    // Dokładnie 50 pytań (po 10 w każdym z 5 głównych bloków kwalifikacji MED.01)
+    const DEFAULT_QUESTIONS = [
+      /* ---------------------------------------------------------------
+         DZIAŁ 1: ANATOMIA I SYSTEMY OZNACZANIA (10 PYTAŃ)
+         --------------------------------------------------------------- */
+      {
+        id: 'med01-ana-01',
+        category: 'Anatomia i systemy oznaczania',
+        question: 'Który ząb oznaczony jest w systemie Viohla (FDI) symbolem 26?',
+        options: [
+          'Pierwszy ząb trzonowy górny lewy stały',
+          'Pierwszy ząb trzonowy górny prawy stały',
+          'Drugi ząb przedtrzonowy górny lewy stały',
+          'Pierwszy ząb trzonowy dolny lewy stały'
+        ],
+        correctIndex: 0,
+        explanation: 'W dwucyfrowym systemie Viohla (FDI) pierwsza cyfra oznacza kwadrant (1 – górny prawy, 2 – górny lewy, 3 – dolny lewy, 4 – dolny prawy dla zębów stałych), a druga pozycję zęba od linii pośrodkowej (6 to pierwszy ząb trzonowy). Ząb 26 to zatem pierwszy ząb trzonowy górny lewy stały.'
+      },
+      {
+        id: 'med01-ana-02',
+        category: 'Anatomia i systemy oznaczania',
+        question: 'W dokumentacji medycznej lekarz wpisał oznaczenie zęba 83 według systemu FDI. Którego zęba dotyczy ten wpis?',
+        options: [
+          'Kła dolnego prawego mlecznego',
+          'Kła dolnego lewego mlecznego',
+          'Pierwszego trzonowca dolnego prawego mlecznego',
+          'Kła górnego prawego mlecznego'
+        ],
+        correctIndex: 0,
+        explanation: 'W systemie FDI dla uzębienia mlecznego stosuje się kwadranty 5–8: 5 (górny prawy), 6 (górny lewy), 7 (dolny lewy) oraz 8 (dolny prawy). Cyfra 3 oznacza kieł. Symbol 83 wskazuje więc kieł dolny prawy mleczny.'
+      },
+      {
+        id: 'med01-ana-03',
+        category: 'Anatomia i systemy oznaczania',
+        question: 'Ząb oznaczony w systemie Haderupa symbolem +05 to:',
+        options: [
+          'Drugi ząb trzonowy górny lewy mleczny',
+          'Drugi ząb przedtrzonowy górny lewy stały',
+          'Drugi ząb trzonowy górny prawy mleczny',
+          'Drugi ząb trzonowy dolny lewy mleczny'
+        ],
+        correctIndex: 0,
+        explanation: 'W systemie Haderupa znak „+” oznacza szczękę (górę), a „–” żuchwę (dół). Znak umieszczony po lewej stronie cyfry wskazuje stronę lewą pacjenta (po prawej – stronę prawą). Cyfra „0” przed numerem zęba oznacza uzębienie mleczne, a „5” w mlecznym to drugi ząb trzonowy. Stąd +05 to drugi ząb trzonowy górny lewy mleczny.'
+      },
+      {
+        id: 'med01-ana-04',
+        category: 'Anatomia i systemy oznaczania',
+        question: 'Według klasyfikacji ubytków próchnicowych Blacka do klasy II zalicza się ubytki zlokalizowane:',
+        options: [
+          'Na powierzchniach stycznych zębów przedtrzonowych i trzonowych',
+          'Na powierzchniach stycznych zębów przednich z uszkodzeniem kąta siecznego',
+          'Wyłącznie w bruzdach i zagłębieniach anatomicznych trzonowców',
+          'W okolicy przyszyjkowej wszystkich zębów'
+        ],
+        correctIndex: 0,
+        explanation: 'Klasyfikacja Blacka wyróżnia 5 klas: Klasa I – bruzdy i otwory ślepe; Klasa II – powierzchnie styczne zębów bocznych (przedtrzonowców i trzonowców); Klasa III – powierzchnie styczne zębów przednich bez kąta siecznego; Klasa IV – powierzchnie styczne zębów przednich z uszkodzeniem kąta siecznego; Klasa V – okolica przyszyjkowa wszystkich zębów.'
+      },
+      {
+        id: 'med01-ana-05',
+        category: 'Anatomia i systemy oznaczania',
+        question: 'Ile zębów tworzy pełne uzębienie mleczne człowieka i której grupy zębów w nim brakuje?',
+        options: [
+          '20 zębów; brakuje zębów przedtrzonowych',
+          '20 zębów; brakuje zębów trzonowych',
+          '24 zęby; brakuje zębów przedtrzonowych',
+          '28 zębów; brakuje trzecich zębów trzonowych'
+        ],
+        correctIndex: 0,
+        explanation: 'Pełne uzębienie mleczne liczy 20 zębów (po 5 w każdej ćwiartce łuku: 2 siekacze, 1 kieł i 2 zęby trzonowe mleczne). W uzębieniu mlecznym nie występują zęby przedtrzonowe – pojawiają się one dopiero w uzębieniu stałym (liczącym 32 zęby).'
+      },
+      {
+        id: 'med01-ana-06',
+        category: 'Anatomia i systemy oznaczania',
+        question: 'Która powierzchnia korony zęba nazywana jest powierzchnią mezjalną (bliższą)?',
+        options: [
+          'Powierzchnia styczna zwrócona w kierunku linii pośrodkowej łuku zębowego',
+          'Powierzchnia styczna zwrócona w kierunku tylnej części łuku zębowego',
+          'Powierzchnia zwrócona w stronę warg lub policzków',
+          'Powierzchnia zwrócona w stronę języka lub podniebienia'
+        ],
+        correctIndex: 0,
+        explanation: 'Powierzchnia mezjalna (bliższa) to powierzchnia styczna zęba skierowana ku linii pośrodkowej łuku zębowego. Przeciwną do niej jest powierzchnia dystalna (dalsza), skierowana ku tyłowi łuku. Powierzchnia od strony warg/policzków to powierzchnia przedsionkowa.'
+      },
+      {
+        id: 'med01-ana-07',
+        category: 'Anatomia i systemy oznaczania',
+        question: 'Która tkanka zęba jest najtwardszą i najbardziej zmineralizowaną tkanką organizmu człowieka?',
+        options: [
+          'Szkliwo',
+          'Zębina',
+          'Cement korzeniowy',
+          'Kość wyrostka zębodołowego'
+        ],
+        correctIndex: 0,
+        explanation: 'Szkliwo (enamelum) pokrywa koronę zęba i składa się w około 95–97% ze związków nieorganicznych (głównie kryształów hydroksyapatytu). Jest najtwardszą tkanką w ludzkim organizmie, nie jest unerwione ani unaczynione i nie ulega regeneracji komórkowej.'
+      },
+      {
+        id: 'med01-ana-08',
+        category: 'Anatomia i systemy oznaczania',
+        question: 'Które wyspecjalizowane komórki odpowiadają za wytwarzanie zębiny przez całe życie zęba?',
+        options: [
+          'Odontoblasty',
+          'Ameloblasty',
+          'Cementoblasty',
+          'Osteoklasty'
+        ],
+        correctIndex: 0,
+        explanation: 'Odontoblasty (komórki zębinotwórcze) wyściełają obwodową warstwę miazgi i wytwarzają zębinę pierwotną, wtórną oraz naprawczą (trzeciorzędową). Ameloblasty wytwarzają szkliwo wyłącznie w okresie rozwoju zęba i zanikają przed jego wyrznięciem.'
+      },
+      {
+        id: 'med01-ana-09',
+        category: 'Anatomia i systemy oznaczania',
+        question: 'Który zestaw prawidłowo wymienia wszystkie cztery struktury budujące przyzębie (periodontium)?',
+        options: [
+          'Dziąsło, ozębna, cement korzeniowy, kość wyrostka zębodołowego',
+          'Dziąsło, miazga, cement korzeniowy, kość wyrostka zębodołowego',
+          'Szkliwo, zębina, cement korzeniowy, ozębna',
+          'Dziąsło, ozębna, zębina korzeniowa, błona śluzowa policzka'
+        ],
+        correctIndex: 0,
+        explanation: 'Przyzębie to zespół tkanek otaczających i utrzymujących ząb w zębodole. Tworzą je: dziąsło, więzadło ozębnej (ozębna), cement korzeniowy oraz kość wyrostka zębodołowego. Szkliwo, zębina i miazga nie wchodzą w skład przyzębia.'
+      },
+      {
+        id: 'med01-ana-10',
+        category: 'Anatomia i systemy oznaczania',
+        question: 'Które z poniższych oznaczeń w systemie Viohla (FDI) odpowiada trzeciemu zębowi trzonowemu dolnemu prawemu stałemu (zębowi mądrości)?',
+        options: [
+          '48',
+          '38',
+          '18',
+          '84'
+        ],
+        correctIndex: 0,
+        explanation: 'Kwadrant 4 w systemie FDI odpowiada dolnej prawej ćwiartce uzębienia stałego, a cyfra 8 oznacza trzeci ząb trzonowy (ząb mądrości). Symbolem 38 oznacza się ósemkę dolną lewą, 18 – górną prawą, natomiast 84 to pierwszy ząb trzonowy dolny prawy mleczny.'
+      },
+
+      /* ---------------------------------------------------------------
+         DZIAŁ 2: INSTRUMENTARIUM (10 PYTAŃ)
+         --------------------------------------------------------------- */
+      {
+        id: 'med01-ins-01',
+        category: 'Instrumentarium',
+        question: 'Które narzędzia wchodzą w skład podstawowego zestawu diagnostycznego na tacy stomatologicznej?',
+        options: [
+          'Lusterko stomatologiczne, zgłębnik stomatologiczny, pęseta stomatologiczna',
+          'Lusterko stomatologiczne, ekskawator, nakładacz płaski',
+          'Zgłębnik stomatologiczny, upychadło kulkowe, nożyczki dziąsłowe',
+          'Pęseta stomatologiczna, kireta Gracey, lusterko stomatologiczne'
+        ],
+        correctIndex: 0,
+        explanation: 'Podstawowy zestaw diagnostyczny wymagany do każdego badania i zabiegu stomatologicznego składa się z trzech narzędzi: lusterka (oświetlenie, wgląd pośredni, odsuwanie tkanek), zgłębnika (badanie twardości tkanek i ubytków) oraz pęsety (przenoszenie wałeczków, wacików i drobnych materiałów).'
+      },
+      {
+        id: 'med01-ins-02',
+        category: 'Instrumentarium',
+        question: 'Do czego służy ekskawator stomatologiczny podczas zabiegu leczenia zachowawczego?',
+        options: [
+          'Do ręcznego usuwania rozmiękłej, próchnicowo zmienionej zębiny z dna ubytku',
+          'Do kondensacji i wygładzania materiału kompozytowego w ubytku',
+          'Do usuwania poddziąsłowego kamienia nazębnego',
+          'Do rozwierania i zakładania klamer koferdamu'
+        ],
+        correctIndex: 0,
+        explanation: 'Ekskawator to dwustronne narzędzie ręczne zakończone małymi, ostrymi łyżeczkami. Służy głównie do bezpiecznego, ręcznego usuwania rozmiękłej zębiny próchnicowej (zwłaszcza w pobliżu miazgi) oraz resztek opatrunków tymczasowych.'
+      },
+      {
+        id: 'med01-ins-03',
+        category: 'Instrumentarium',
+        question: 'Które kleszcze ekstrakcyjne posiadają podwójnie wygiętą część pracującą i służą do usuwania korzeni zębów bocznych szczęki?',
+        options: [
+          'Kleszcze korzeniowe górne bagnetowe',
+          'Kleszcze Meissnera korzeniowe dolne',
+          'Kleszcze Bertena do siekaczy dolnych',
+          'Kleszcze korzeniowe proste górne'
+        ],
+        correctIndex: 0,
+        explanation: 'Kleszcze bagnetowe (korzeniowe górne) mają charakterystyczne podwójne zagięcie w kształcie bagnetu, co ułatwia dotarcie do głęboko położonych korzeni zębów przedtrzonowych i trzonowych w szczęce bez opierania rękojeści o wargę dolną. Kleszcze Meissnera przeznaczone są z kolei głównie do zębów i korzeni w żuchwie.'
+      },
+      {
+        id: 'med01-ins-04',
+        category: 'Instrumentarium',
+        question: 'Czym charakteryzuje się dźwignia Wintera i w jakich zabiegach znajduje zastosowanie?',
+        options: [
+          'Ma poprzeczną rękojeść w kształcie litery T i zagięte ostrze (lewe lub prawe); służy do usuwania korzeni zębów trzonowych dolnych',
+          'Ma prostą rękojeść gruszkowatą i rynienkowate ostrze; służy do luksacji zębów górnych',
+          'Służy do odwarstwiania płata śluzówkowo-okostnowego przed ekstrakcją',
+          'Służy do przecinania więzadła okrężnego dziąsła przed założeniem kleszczy'
+        ],
+        correctIndex: 0,
+        explanation: 'Dźwignia boczna Wintera występuje parami (prawa i lewa), posiada poprzeczną rękojeść (litera T) pozwalającą uzyskać dużą siłę obrotową oraz trójkątne ostrze zagięte pod kątem prostym. Stosuje się ją do usuwania pozostawionych korzeni trzonowców dolnych. Dźwignią prostą z gruszkowatą rękojeścią jest dźwignia Beina.'
+      },
+      {
+        id: 'med01-ins-05',
+        category: 'Instrumentarium',
+        question: 'Według międzynarodowego systemu kodowania kolorami ISO, pilnik endodontyczny w rozmiarze 25 posiada uchwyt w kolorze:',
+        options: [
+          'Czerwonym',
+          'Żółtym',
+          'Niebieskim',
+          'Zielonym'
+        ],
+        correctIndex: 0,
+        explanation: 'Standardowy cykl 6 kolorów ISO dla narzędzi kanałowych to: 15 – biały, 20 – żółty, 25 – czerwony, 30 – niebieski, 35 – zielony, 40 – czarny (sekwencja powtarza się dla wyższych rozmiarów, np. 45 biały, 50 żółty, 55 czerwony). Rozmiar 25 ma zatem kolor czerwony.'
+      },
+      {
+        id: 'med01-ins-06',
+        category: 'Instrumentarium',
+        question: 'Jakie jest prawidłowe zastosowanie igły (sprężyny) Lentulo w leczeniu endodontycznym?',
+        options: [
+          'Wprowadzanie past leczniczych lub uszczelniaczy do opracowanego kanału korzeniowego',
+          'Usuwanie żywej miazgi z kanału korzeniowego w jednym kawałku',
+          'Mechaniczne poszerzanie zakrzywionych kanałów korzeniowych',
+          'Pomiar długości roboczej kanału korzeniowego'
+        ],
+        correctIndex: 0,
+        explanation: 'Igła Lentulo to elastyczna spirala montowana w kątnicy (pracująca na wolnych obrotach w prawo), przeznaczona do równomiernego wprowadzania do kanału materiałów o konsystencji pasty (np. wodorotlenku wapnia, uszczelniaczy). Do usuwania miazgi służy miazgociąg (ekstyrpator).'
+      },
+      {
+        id: 'med01-ins-07',
+        category: 'Instrumentarium',
+        question: 'Do opracowywania których powierzchni zębów przeznaczona jest kireta periodontologiczna Gracey o numerze 11/12?',
+        options: [
+          'Powierzchni mezjalnych zębów bocznych (przedtrzonowców i trzonowców)',
+          'Powierzchni dystalnych zębów bocznych (przedtrzonowców i trzonowców)',
+          'Wyłącznie zębów siecznych i kłów',
+          'Powierzchni policzkowych i językowych wszystkich zębów'
+        ],
+        correctIndex: 0,
+        explanation: 'Kirety Gracey są narzędziami obszarowo-specyficznymi: 1/2 i 3/4 służą do zębów przednich, 5/6 do przednich i przedtrzonowców, 7/8 i 9/10 do powierzchni policzkowych i językowych zębów bocznych, 11/12 do powierzchni mezjalnych zębów bocznych, a 13/14 do powierzchni dystalnych zębów bocznych.'
+      },
+      {
+        id: 'med01-ins-08',
+        category: 'Instrumentarium',
+        question: 'Kątnica stomatologiczna oznaczona na rękojeści czerwonym paskiem to kątnica:',
+        options: [
+          'Przyspieszająca (np. o przełożeniu 1:5), przeznaczona do opracowywania twardych tkanek zęba',
+          'Zwalniająca (np. o przełożeniu 4:1), przeznaczona do zabiegów endodontycznych i polerowania',
+          'Zwykła o przełożeniu 1:1',
+          'Chirurgiczna przeznaczona wyłącznie do implantologii'
+        ],
+        correctIndex: 0,
+        explanation: 'Kodowanie barwne pasków na kątnicach oznacza przełożenie obrotów: niebieski pasek = kątnica zwykła 1:1; zielony pasek = kątnica zwalniająca (redukująca obroty, np. do wygładzania, endodoncji, chirurgii); czerwony pasek = kątnica przyspieszająca (zwiększająca obroty np. 1:5, pracująca z wiertłami turbinowymi FG i chłodzeniem wodnym).'
+      },
+      {
+        id: 'med01-ins-09',
+        category: 'Instrumentarium',
+        question: 'Które narzędzie z zestawu do zakładania koferdamu (ślinochronu) służy do rozwierania i umieszczenia klamry na szyjce zęba?',
+        options: [
+          'Kleszcze do klamer (np. Ivory lub Brewera)',
+          'Dziurkacz Ainswortha',
+          'Ramka Younga',
+          'Kleszcze Crampona'
+        ],
+        correctIndex: 0,
+        explanation: 'Do bezpiecznego rozwarcia skrzydełek klamry i przeniesienia jej na ząb służą kleszcze do klamer (np. Ivory, Brewera). Dziurkacz Ainswortha wykonuje otwory o odpowiedniej średnicy w gumie koferdamu, a ramka Younga napina arkusz gumy wokół ust pacjenta.'
+      },
+      {
+        id: 'med01-ins-10',
+        category: 'Instrumentarium',
+        question: 'Jaką charakterystyczną cechę budowy posiada sonda periodontologiczna WHO stosowana do badania przyzębia (wskaźnik CPI)?',
+        options: [
+          'Posiada zaokrągloną kulkę o średnicy 0,5 mm na końcu oraz czarny pasek w zakresie 3,5–5,5 mm',
+          'Ma ostro zakończony, zagięty pod kątem prostym dziób do wykrywania próchnicy',
+          'Posiada ostre, dwustronne krawędzie tnące do usuwania kamienia naddziąsłowego',
+          'Jest zakończona płaską szpatułką do modelowania wypełnień'
+        ],
+        correctIndex: 0,
+        explanation: 'Sonda periodontologiczna WHO (621) ma na końcu kulkę o średnicy 0,5 mm, która zapobiega perforacji dna kieszonki dziąsłowej i pozwala wyczuć kamień poddziąsłowy. Czarny pas między 3,5 mm a 5,5 mm umożliwia szybką ocenę głębokości kieszonek przyzębnych.'
+      },
+
+      /* ---------------------------------------------------------------
+         DZIAŁ 3: MATERIAŁY I LEKI (10 PYTAŃ)
+         --------------------------------------------------------------- */
+      {
+        id: 'med01-mat-01',
+        category: 'Materiały i leki',
+        question: 'Dlaczego cement fosforanowy (cynkowo-fosforanowy) należy zarabiać na grubej, schłodzonej płytce szklanej, dodając małe porcje proszku na dużej powierzchni?',
+        options: [
+          'Ponieważ jego reakcja wiązania jest silnie egzotermiczna (wydziela ciepło), a chłodna płytka wydłuża czas pracy',
+          'Ponieważ cement ten wiąże wyłącznie pod wpływem wilgoci skroplonej na zimnym szkle',
+          'Aby zapobiec reakcji endotermicznej powodującej pękanie płytki szklanej',
+          'Ponieważ w temperaturze pokojowej cement ten nie ulega w ogóle wiązaniu'
+        ],
+        correctIndex: 0,
+        explanation: 'Wiązanie cementu fosforanowego (kwas ortofosforowy + tlenek cynku) jest reakcją silnie egzotermiczną. Zarabianie na chłodnej, ale suchej płytce szklanej i rozcieranie małych porcji proszku na dużej powierzchni odprowadza ciepło, spowalnia wiązanie i pozwala wprowadzić więcej proszku, zwiększając wytrzymałość cementu.'
+      },
+      {
+        id: 'med01-mat-02',
+        category: 'Materiały i leki',
+        question: 'Jaką szpatułką należy zarabiać tradycyjny cement szkłojonomerowy (GIC) oraz jaka jest jego kluczowa zaleta?',
+        options: [
+          'Szpatułką z tworzywa sztucznego lub agatową; wiąże się chemicznie z tkankami zęba i uwalnia jony fluoru',
+          'Szpatułką ze stali węglowej; jest odporny na ściskanie jak amalgamat',
+          'Szpatułką metalową ząbkowaną; wymaga wcześniejszego wytrawienia 37% kwasem fosforowym',
+          'Szpatułką aluminiową; zawiera eugenol o działaniu kojącym na miazgę'
+        ],
+        correctIndex: 0,
+        explanation: 'Cementy szkłojonomerowe zarabia się szpatułką plastikową lub agatową (szpatułka metalowa może ścierać się o drobiny szkła i przebarwiać cement na szaro). GIC tworzy trwałe połączenie chemiczne ze szkliwem i zębiną oraz długotrwale uwalnia fluor (działanie przeciwpróchnicowe).'
+      },
+      {
+        id: 'med01-mat-03',
+        category: 'Materiały i leki',
+        question: 'Dlaczego cementu na bazie tlenku cynku z eugenolem (ZOE) NIE wolno zakładać jako podkładu pod wypełnienie kompozytowe?',
+        options: [
+          'Eugenol hamuje proces polimeryzacji żywic kompozytowych i osłabia wypełnienie',
+          'Tlenek cynku natychmiast rozpuszcza szkliwo zęba w kontakcie z kompozytem',
+          'Eugenol powoduje gwałtowne przegrzanie miazgi podczas naświetlania lampą',
+          'ZOE zwiększa swoją objętość dwukrotnie i rozsadza korony zębów'
+        ],
+        correctIndex: 0,
+        explanation: 'Eugenol jest związkiem fenolowym, który zakłóca reakcję polimeryzacji wolnorodnikowej żywic zawartych w materiałach kompozytowych oraz systemach wiążących. Pod kompozyty zamiast ZOE stosuje się np. cementy szkłojonomerowe lub preparaty na bazie wodorotlenku wapnia bez eugenolu.'
+      },
+      {
+        id: 'med01-mat-04',
+        category: 'Materiały i leki',
+        question: 'Co dzieje się z wyciskiem wykonanym z masy alginatowej (nieodwracalnego hydrokoloidu), jeśli zostanie pozostawiony na powietrzu bez zabezpieczenia?',
+        options: [
+          'Ulega synerezie (traci wodę) i kurczy się, tracąc dokładność wymiarową',
+          'Ulega imbibicji (pęcznieje) i zwiększa swoją objętość',
+          'Twardnieje na stałe, poprawiając precyzję przyszłego modelu gipsowego',
+          'Nie zmienia wymiarów przez 72 godziny od pobrania'
+        ],
+        correctIndex: 0,
+        explanation: 'Masy alginatowe składają się głównie z wody. Pozostawione na powietrzu tracą wodę i kurczą się (zjawisko synerezy). Z kolei zbyt długie zanurzenie w wodzie powoduje jej wchłanianie i pęcznienie (imbibicję). Wycisk alginatowy należy odlać jak najszybciej lub krótko przechowywać w środowisku o 100% wilgotności (szczelny woreczek z wilgotną gazą).'
+      },
+      {
+        id: 'med01-mat-05',
+        category: 'Materiały i leki',
+        question: 'Jakich rękawiczek NIE wolno używać podczas ręcznego mieszania silikonowej masy wyciskowej typu A (addycyjnej / poliwinylosiloksanowej)?',
+        options: [
+          'Rękawiczek lateksowych, ponieważ zawarte w nich związki siarki hamują wiązanie masy',
+          'Rękawiczek winylowych, ponieważ rozpuszczają się w kontakcie z bazą',
+          'Rękawiczek nitrylowych bezpudrowych, ponieważ przyspieszają wiązanie do 5 sekund',
+          'Rękawiczek foliowych, ponieważ pochłaniają katalizator'
+        ],
+        correctIndex: 0,
+        explanation: 'Masy silikonowe addycyjne (typu A) zawierają katalizator platynowy, który jest bardzo wrażliwy na zanieczyszczenie związkami siarki obecnymi w rękawiczkach lateksowych (szczególnie pudrowanych). Kontakt z lateksem może całkowicie uniemożliwić związanie masy. Należy używać rękawiczek nitrylowych lub winylowych.'
+      },
+      {
+        id: 'med01-mat-06',
+        category: 'Materiały i leki',
+        question: 'Jakie działanie biologiczne wykazuje nietwardniejący preparat wodorotlenku wapnia Ca(OH)₂ stosowany w leczeniu miazgi i kanałów?',
+        options: [
+          'Ma silnie zasadowe pH (ok. 11–12), działa bakteriobójczo i pobudza tworzenie zębiny naprawczej',
+          'Ma silnie kwaśne pH (ok. 2,5), wytrawia zębinę i zamyka kanaliki',
+          'Działa dewitalizująco (martwiczo) na miazgę zęba',
+          'Znieczula miejscowo zakończenia nerwowe w miazdze na 24 godziny'
+        ],
+        correctIndex: 0,
+        explanation: 'Wodorotlenek wapnia dzięki wysokiemu, zasadowemu pH (ok. 11–12,5) skutecznie zwalcza bakterie beztlenowe, neutralizuje kwaśne produkty stanu zapalnego i stymuluje odontoblasty do wytwarzania zębiny wtórnej/naprawczej (mostu zębinowego).'
+      },
+      {
+        id: 'med01-mat-07',
+        category: 'Materiały i leki',
+        question: 'Jaki związek chemiczny i w jakim stężeniu stanowi najczęściej aktywny składnik wytrawiacza stosowanego przed nałożeniem wypełnienia kompozytowego?',
+        options: [
+          'Kwas ortofosforowy w stężeniu 35–37%',
+          'Podchloryn sodu w stężeniu 5,25%',
+          'Kwas cytrynowy w stężeniu 10%',
+          'Wodorotlenek sodu w stężeniu 20%'
+        ],
+        correctIndex: 0,
+        explanation: 'Standardowy wytrawiacz w żelu zawiera 35–37% kwas ortofosforowy (zwykle barwiony na niebiesko dla łatwej kontroli aplikacji). Wytrawianie szkliwa (ok. 15–30 s) tworzy mikroretencję dla systemu wiążącego (bondu), a krótkie wytrawienie zębiny (ok. 10–15 s) usuwa warstwę mazistą.'
+      },
+      {
+        id: 'med01-mat-08',
+        category: 'Materiały i leki',
+        question: 'Który płyn do płukania kanałów korzeniowych ma działanie chelatujące i służy do usuwania nieorganicznej części warstwy mazistej?',
+        options: [
+          'Roztwór EDTA (kwasu wersenowego, np. 15–17%)',
+          'Roztwór soli fizjologicznej 0,9% NaCl',
+          'Roztwór chlorheksydyny 2%',
+          'Woda utleniona 3%'
+        ],
+        correctIndex: 0,
+        explanation: 'EDTA (wersenian dwusodowy) wiąże jony wapnia (chelatacja), rozpuszczając nieorganiczną frakcję warstwy mazistej i ułatwiając udrożnienie wąskich kanałów. Z kolei podchloryn sodu (NaOCl) rozpuszcza tkankę organiczną (resztki miazgi) i silnie dezynfekuje kanał.'
+      },
+      {
+        id: 'med01-mat-09',
+        category: 'Materiały i leki',
+        question: 'Dlaczego materiały kompozytowe światłoutwardzalne nakłada się do głębokiego ubytku cienkimi warstwami (zwykle do 2 mm) i naświetla każdą z nich oddzielnie?',
+        options: [
+          'Aby ograniczyć skurcz polimeryzacyjny i zapewnić pełne dotarcie światła polimeryzacyjnego w głąb materiału',
+          'Aby materiał wolniej twardniał i łatwiej wypłukiwał się ze śliną',
+          'Ponieważ światło lampy polimeryzacyjnej przenika na głębokość maksymalnie 0,2 mm',
+          'Aby zwiększyć powstawanie szczeliny brzeżnej między zębem a kompozytem'
+        ],
+        correctIndex: 0,
+        explanation: 'Technika warstwowa (inkrementalna) minimalizuje naprężenia wynikające ze skurczu polimeryzacyjnego (zmniejszając ryzyko szczeliny brzeżnej i nadwrażliwości) oraz gwarantuje pełną konwersję (utwardzenie) kompozytu na całej głębokości. Wyjątkiem są specjalne kompozyty typu bulk-fill (do 4–5 mm).'
+      },
+      {
+        id: 'med01-mat-10',
+        category: 'Materiały i leki',
+        question: 'Jaka jest prawidłowa kolejność łączenia składników podczas ręcznego zarabiania gipsu stomatologicznego w miseczce gumowej?',
+        options: [
+          'Proszek gipsu wsypuje się stopniowo do wcześniej odmierzonej wody',
+          'Wodę wlewa się gwałtownie na wcześniej wsypany proszek gipsu',
+          'Proszek miesza się najpierw z alkoholem, a potem dodaje gorącą wodę',
+          'Kolejność nie ma żadnego znaczenia dla jakości i porowatości gipsu'
+        ],
+        correctIndex: 0,
+        explanation: 'Podczas zarabiania gipsu ZAWSZE najpierw odmierza się wodę o temperaturze pokojowej, a następnie stopniowo wsypuje proszek gipsowy i pozwala mu nasiąknąć (ok. 30 s) przed mieszaniem. Zapobiega to powstawaniu grudek i zamykaniu pęcherzyków powietrza, które osłabiają model.'
+      },
+
+      /* ---------------------------------------------------------------
+         DZIAŁ 4: DEKONTAMINACJA I BHP (10 PYTAŃ)
+         --------------------------------------------------------------- */
+      {
+        id: 'med01-dek-01',
+        category: 'Dekontaminacja i BHP',
+        question: 'Dlaczego w gabinecie stomatologicznym wymagany jest autoklaw parowy klasy B (z frakcjonowaną próżnią wstępną)?',
+        options: [
+          'Jako jedyna klasa umożliwia skuteczną sterylizację wszystkich wsadów, w tym narzędzi drążonych (np. turbin i kątnic) w opakowaniach',
+          'Ponieważ nie wymaga używania wody destylowanej ani kontroli procesów',
+          'Ponieważ sterylizuje narzędzia wyłącznie w temperaturze 80°C',
+          'Ponieważ pozwala sterylizować narzędzia bez ich wcześniejszego mycia i dezynfekcji'
+        ],
+        correctIndex: 0,
+        explanation: 'Autoklaw klasy B dzięki wielokrotnej (frakcjonowanej) próżni wstępnej dokładnie usuwa powietrze nawet z wąskich kanałów wewnętrznych (wsady typu A i B: turbiny, kątnice, końcówki ssaków, rurki), zapewniając pełną penetrację pary wodnej (najczęściej 134°C przez min. 3–5 minut).'
+      },
+      {
+        id: 'med01-dek-02',
+        category: 'Dekontaminacja i BHP',
+        question: 'Kiedy i w jakim celu wykonuje się test Bowie-Dicka w autoklawie klasy B?',
+        options: [
+          'Codziennie przed pierwszym cyklem sterylizacji (w pustej komorze), w celu sprawdzenia usuwania powietrza i penetracji pary',
+          'Raz w miesiącu razem z pełnym wsadem narzędzi chirurgicznych',
+          'Tylko raz w roku podczas przeglądu technicznego serwisu',
+          'Po każdym cyklu sterylizacji w celu oceny liczby żywych bakterii'
+        ],
+        correctIndex: 0,
+        explanation: 'Test Bowie-Dicka (wskaźnik chemiczny klasy 2) wykonuje się codziennie rano po nagrzaniu autoklawu, w specjalnym programie w pustej komorze (z samym pakietem testowym). Potwierdza on szczelność komory, sprawność pompy próżniowej oraz prawidłową penetrację pary wodnej.'
+      },
+      {
+        id: 'med01-dek-03',
+        category: 'Dekontaminacja i BHP',
+        question: 'Jakie przetrwalniki bakteryjne wykorzystywane są w testach biologicznych (np. Sporal A) do kontroli sterylizacji parą wodną pod ciśnieniem?',
+        options: [
+          'Geobacillus stearothermophilus',
+          'Staphylococcus aureus',
+          'Escherichia coli',
+          'Streptococcus mutans'
+        ],
+        correctIndex: 0,
+        explanation: 'Do biologicznej kontroli sterylizacji parowej (autoklawy) stosuje się niechorobotwórcze przetrwalniki termofilnej bakterii Geobacillus stearothermophilus, które są najbardziej oporne na działanie pary wodnej pod ciśnieniem. Ich zabicie potwierdza skuteczność procesu sterylizacji.'
+      },
+      {
+        id: 'med01-dek-04',
+        category: 'Dekontaminacja i BHP',
+        question: 'Według klasyfikacji Spauldinga do grupy wyrobów KRYTYCZNYCH, wymagających bezwzględnej sterylizacji, zalicza się narzędzia, które:',
+        options: [
+          'Przenikają przez skórę lub błony śluzowe albo mają kontakt z krwią i jałowymi tkankami (np. kleszcze, dźwignie, pilniki endodontyczne)',
+          'Mają kontakt wyłącznie z nieuszkodzoną skórą pacjenta (np. mankiet ciśnieniomierza)',
+          'Nie mają bezpośredniego kontaktu z pacjentem (np. blat asystora)',
+          'Służą jedynie do ochrony odzieży pacjenta (np. serwetki)'
+        ],
+        correctIndex: 0,
+        explanation: 'Klasyfikacja Spauldinga dzieli sprzęt na 3 grupy ryzyka zakażenia: krytyczny (kontakt z krwią/jałowymi tkankami – bezwzględna sterylizacja), półkrytyczny (kontakt z nieuszkodzoną błoną śluzową – w stomatologii zalecana sterylizacja lub dezynfekcja wysokiego poziomu) oraz niekrytyczny (kontakt z nieuszkodzoną skórą – dezynfekcja).'
+      },
+      {
+        id: 'med01-dek-05',
+        category: 'Dekontaminacja i BHP',
+        question: 'Jakie zasady obowiązują przy gromadzeniu zakaźnych odpadów medycznych o kodzie 18 01 03* (np. zużyte gaziki z krwią, igły)?',
+        options: [
+          'Czerwone worki lub sztywne pojemniki (dla ostrych) wypełniane maksymalnie do 2/3 objętości; magazynowanie do 72 h w temp. 10–18°C',
+          'Żółte worki wypełniane do pełna; magazynowanie do 30 dni w temperaturze pokojowej',
+          'Niebieskie worki wypełniane do 3/4 objętości; możliwość opróżniania i ponownego użycia',
+          'Czarne worki komunalne wyrzucane razem z odpadami bytowymi po dezynfekcji'
+        ],
+        correctIndex: 0,
+        explanation: 'Zakaźne odpady medyczne o kodzie 18 01 03* zbiera się w kolorze czerwonym (odpady ostre zawsze w sztywnych, odpornych na przekłucie pojemnikach). Pojemniki i worki zapełnia się maks. do 2/3 objętości, trwale zamyka i nie otwiera ponownie. W temp. 10–18°C można je przechowywać maks. 72 godziny (poniżej 10°C do 30 dni).'
+      },
+      {
+        id: 'med01-dek-06',
+        category: 'Dekontaminacja i BHP',
+        question: 'W jaki sposób należy prawidłowo przygotować roztwór roboczy preparatu dezynfekcyjnego z koncentratu?',
+        options: [
+          'Odmierzoną ilość koncentratu wlać do zimnej (chłodnej) wody i opisać wannę metryczką z datą oraz stężeniem',
+          'Wlać gorącą wodę (ok. 60°C) do koncentratu, aby przyspieszyć rozpuszczanie',
+          'Dolać koncentrat „na oko” bezpośrednio na leżące w wannie suche narzędzia',
+          'Użyć stężonego koncentratu bez rozcieńczania dla zwiększenia skuteczności'
+        ],
+        correctIndex: 0,
+        explanation: 'Koncentrat dezynfekcyjny zawsze dolewa się do odmierzonej ilości chłodnej wody (ok. 20°C), co ogranicza pienienie, rozpryskiwanie i parowanie toksycznych oparów oraz zapobiega koagulacji (ścinaniu) białek na narzędziach (co zaszłoby w gorącej wodzie). Wanna musi mieć czytelną metryczkę.'
+      },
+      {
+        id: 'med01-dek-07',
+        category: 'Dekontaminacja i BHP',
+        question: 'Jakie jest prawidłowe postępowanie z wyciskiem stomatologicznym bezpośrednio po wyjęciu go z jamy ustnej pacjenta?',
+        options: [
+          'Opłukać pod bieżącą chłodną wodą, poddać dezynfekcji właściwym preparatem przez zalecany czas, a następnie ponownie opłukać wodą',
+          'Zapakować od razu do szczelnego worka bez płukania i wysłać do pracowni protetycznej',
+          'Umieścić wycisk alginatowy w autoklawie parowym w temperaturze 134°C',
+          'Pozostawić w roztworze chloru na 24 godziny przed odlaniem modelu'
+        ],
+        correctIndex: 0,
+        explanation: 'Wstępne opłukanie wycisku pod bieżącą wodą usuwa krew i ślinę (które mogłyby osłabić działanie środka dezynfekcyjnego), właściwa dezynfekcja niszczy drobnoustroje, a ponowne opłukanie usuwa resztki preparatu mogące zaburzać wiązanie gipsu podczas odlewania modelu.'
+      },
+      {
+        id: 'med01-dek-08',
+        category: 'Dekontaminacja i BHP',
+        question: 'Jakie postępowanie pierwszej pomocy należy wdrożyć NATYCHMIAST po zakłuciu się igłą zanieczyszczoną krwią pacjenta (ekspozycja zawodowa)?',
+        options: [
+          'Przemyć ranę obficie wodą z mydłem bez tamowania krwawienia i bez wyciskania krwi, zabezpieczyć opatrunkiem i pilnie zgłosić ekspozycję',
+          'Mocno wyciskać krew z rany przez 5 minut i zalać ją stężonym jodynowym roztworem spirytusowym',
+          'Zatamować krew opaską uciskową na przedramieniu i odczekać tydzień na wyniki badań',
+          'Zignorować zakłucie, jeśli pacjent nie zgłaszał chorób zakaźnych w wywiadzie'
+        ],
+        correctIndex: 0,
+        explanation: 'Po zakłuciu należy pozwolić krwi swobodnie wypłynąć (NIE wolno wyciskać ani ssać rany, bo uszkadza to tkanki i może wtłoczyć wirusy głębiej), dokładnie umyć miejsce wodą z mydłem, nałożyć jałowy opatrunek i niezwłocznie zgłosić zdarzenie w celu oceny ryzyka i ewentualnego wdrożenia PEP (najlepiej w ciągu 1–2 h).'
+      },
+      {
+        id: 'med01-dek-09',
+        category: 'Dekontaminacja i BHP',
+        question: 'Który lek stanowi lek pierwszego rzutu ratujący życie w przypadku wystąpienia wstrząsu anafilaktycznego u pacjenta w gabinecie stomatologicznym?',
+        options: [
+          'Adrenalina (epinefryna) podana domięśniowo',
+          'Tabletka kwasu acetylosalicylowego podana doustnie',
+          'Witamina C podana dożylnie',
+          'Glukoza w żelu podana na błonę śluzową policzka'
+        ],
+        correctIndex: 0,
+        explanation: 'Wstrząs anafilaktyczny (np. po podaniu znieczulenia, leku lub kontakcie z lateksem) zagraża życiu wskutek gwałtownego spadku ciśnienia i obrzęku dróg oddechowych. Lekiem pierwszego rzutu jest adrenalina podawana domięśniowo (w przednio-boczną powierzchnię uda), wraz z natychmiastowym wezwaniem ZRM.'
+      },
+      {
+        id: 'med01-dek-10',
+        category: 'Dekontaminacja i BHP',
+        question: 'Przed otwarciem sterylnego pakietu papierowo-foliowego z narzędziami asystentka powinna w pierwszej kolejności skontrolować:',
+        options: [
+          'Datę ważności sterylizacji, integralność opakowania/zgrzewu, brak zawilgocenia oraz zmianę barwy wskaźnika chemicznego',
+          'Wyłącznie wagę pakietu i markę producenta rękawa papierowo-foliowego',
+          'Czy pakiet jest jeszcze gorący po wyjęciu z autoklawu',
+          'Czy wskaźnik chemiczny pozostał w pierwotnym, niezmienionym kolorze'
+        ],
+        correctIndex: 0,
+        explanation: 'Każdy sterylny pakiet przed użyciem musi zostać wizualnie sprawdzony: opakowanie musi być suche i nieuszkodzone, zgrzew szczelny, data ważności aktualna, a wskaźnik chemiczny musi wykazywać prawidłową zmianę barwy. Pakiety przechowuje się zgodnie z zasadą FIFO (najstarsze używane najpierw).'
+      },
+
+      /* ---------------------------------------------------------------
+         DZIAŁ 5: ERGONOMIA I PRACA NA 4 RĘCE (10 PYTAŃ)
+         --------------------------------------------------------------- */
+      {
+        id: 'med01-erg-01',
+        category: 'Ergonomia i praca na 4 ręce',
+        question: 'W metodzie pracy na cztery ręce (według tarczy zegara dla lekarza praworęcznego) strefa pracy asystentki stomatologicznej znajduje się między godzinami:',
+        options: [
+          '2:00 a 4:00',
+          '7:00 a 12:00',
+          '12:00 a 2:00',
+          '4:00 a 7:00'
+        ],
+        correctIndex: 0,
+        explanation: 'Dla zespołu z lekarzem praworęcznym (gdzie godz. 12 jest za głową pacjenta) rozkład stref wynosi: strefa lekarza 7:00–12:00, strefa statyczna (asystor) 12:00–2:00, strefa asystentki 2:00–4:00 oraz strefa transferu narzędzi 4:00–7:00. Dla lekarza leworęcznego układ jest lustrzanym odbiciem.'
+      },
+      {
+        id: 'med01-erg-02',
+        category: 'Ergonomia i praca na 4 ręce',
+        question: 'Gdzie znajduje się strefa transferu narzędzi i jakiej zasady bezpieczeństwa należy bezwzględnie przestrzegać podczas ich podawania?',
+        options: [
+          'Na wysokości klatki piersiowej i podbródka pacjenta (godz. 4:00–7:00); nigdy nie przenosić narzędzi nad oczami i twarzą pacjenta',
+          'Bezpośrednio nad czołem i oczami pacjenta, aby skrócić drogę ręki',
+          'Za głową pacjenta w strefie 12:00–2:00',
+          'Na wysokości kolan pacjenta, z dala od jamy ustnej'
+        ],
+        correctIndex: 0,
+        explanation: 'Strefa transferu (4:00–7:00) leży nisko nad klatką piersiową i podbródkiem pacjenta. Bezwzględnie zabronione jest przekazywanie jakichkolwiek narzędzi (zwłaszcza ostrych, strzykawek, wierteł) nad oczami i twarzą pacjenta, aby wyeliminować ryzyko przypadkowego upuszczenia i zranienia.'
+      },
+      {
+        id: 'med01-erg-03',
+        category: 'Ergonomia i praca na 4 ręce',
+        question: 'Na jakiej wysokości względem lekarza dentysty powinna siedzieć asystentka stomatologiczna podczas pracy na cztery ręce?',
+        options: [
+          'Około 10–15 cm wyżej niż lekarz, ze stopami opartymi na podnóżku (obręczy) krzesełka',
+          'Około 10–15 cm niżej niż lekarz, aby nie zasłaniać lampy unitu',
+          'Dokładnie na tej samej wysokości, ze stopami zwisającymi swobodnie w powietrzu',
+          'Asystentka w metodzie pracy na cztery ręce powinna zawsze pracować na stojąco'
+        ],
+        correctIndex: 0,
+        explanation: 'Ustawienie siedziska asystentki o 10–15 cm wyżej niż lekarza pozwala jej na swobodny, bezpośredni wgląd do jamy ustnej pacjenta bez nadmiernego pochylania głowy i garbienia kręgosłupa. Stopy powinny spoczywać płasko na pierścieniu/podnóżku krzesełka, by nie uciskać naczyń pod kolanami.'
+      },
+      {
+        id: 'med01-erg-04',
+        category: 'Ergonomia i praca na 4 ręce',
+        question: 'Który palec dłoni lekarza stanowi punkt podparcia w zmodyfikowanym chwycie pisarskim narzędzia stomatologicznego?',
+        options: [
+          'Palec serdeczny (IV)',
+          'Kciuk (I)',
+          'Palec wskazujący (II)',
+          'W tym chwycie dłoń nie opiera się w ogóle o zęby pacjenta'
+        ],
+        correctIndex: 0,
+        explanation: 'W zmodyfikowanym chwycie pisarskim narzędzie trzyma się opuszkami kciuka, palca wskazującego i środkowego, natomiast palec serdeczny (IV) spoczywa stabilnie na sąsiednich zębach lub łuku zębowym jako punkt podparcia, gwarantując precyzję ruchów i ochronę tkanek miękkich.'
+      },
+      {
+        id: 'med01-erg-05',
+        category: 'Ergonomia i praca na 4 ręce',
+        question: 'Którymi palcami ręki asystentka odbiera zużyte narzędzie od lekarza w ergonomicznej metodzie transferu równoległego (jednoręcznego)?',
+        options: [
+          'Palcem serdecznym (IV) i małym (V), trzymając jednocześnie nowe narzędzie kciukiem, wskazującym i środkowym',
+          'Kciukiem (I) i palcem wskazującym (II), odkładając nowe narzędzie na serwetę pacjenta',
+          'Wyłącznie obiema rękami jednocześnie za pomocą pęsety',
+          'Palcem środkowym (III) i kciukiem (I)'
+        ],
+        correctIndex: 0,
+        explanation: 'Podczas transferu jednoręcznego (równoległego) asystentka zbliża nowe narzędzie równolegle do używanego przez lekarza, odbiera stare narzędzie palcami IV i V (serdecznym i małym), a następnie bez odrywania wzroku lekarza podaje nowe narzędzie palcami I–III w pozycji gotowej do użycia.'
+      },
+      {
+        id: 'med01-erg-06',
+        category: 'Ergonomia i praca na 4 ręce',
+        question: 'Które klasy ruchów (według 5-stopniowej klasyfikacji ergonomicznej) powinien preferować zespół stomatologiczny, a których unikać?',
+        options: [
+          'Preferować ruchy klas I, II i III (palce, nadgarstek, przedramię), a unikać klas IV i V (całe ramię i skręty tułowia)',
+          'Preferować ruchy klas IV i V dla rozruszania kręgosłupa podczas zabiegu',
+          'Wykonywać wyłącznie ruchy klasy V podczas podawania narzędzi',
+          'Unikać ruchów klasy I i II, ponieważ nadmiernie obciążają kręgosłup lędźwiowy'
+        ],
+        correctIndex: 0,
+        explanation: 'Ergonomia dąży do ograniczenia wysiłku i nieodrywania wzroku od pola zabiegowego: klasa I (palce), II (palce + nadgarstek) i III (do łokcia) są szybkie i mało męczące. Klasa IV (cała kończyna ze stawem ramiennym) i V (skręty/pochylenia tułowia) powodują przeciążenia mięśniowo-szkieletowe i stratę czasu.'
+      },
+      {
+        id: 'med01-erg-07',
+        category: 'Ergonomia i praca na 4 ręce',
+        question: 'Jak należy ułożyć końcówkę ssaka (ewakuatora wysokiej mocy) podczas pracy lekarza turbiną z chłodzeniem wodnym?',
+        options: [
+          'Po stronie przeciwnej do ręki lekarza, ze ścięciem równoległym do powierzchni zęba, blisko pola zabiegowego bez zasłaniania widoczności',
+          'Bezpośrednio na języku pacjenta w okolicy gardła',
+          'Docisnąć otwór końcówki ssaka bezpośrednio do błony śluzowej policzka',
+          'Trzymać ssak 10 cm poza jamą ustną pacjenta, aby nie przeszkadzać w pracy'
+        ],
+        correctIndex: 0,
+        explanation: 'Ssak utrzymuje się po stronie przeciwnej do końcówki pracującej lekarza, ze ścięciem równoległym do powierzchni zęba (kilka milimetrów od niego). Skutecznie pochłania aerozol i wodę, jednocześnie odsuwając delikatnie policzek lub język bez zasysania błony śluzowej i bez zasłaniania światła.'
+      },
+      {
+        id: 'med01-erg-08',
+        category: 'Ergonomia i praca na 4 ręce',
+        question: 'Jakie jest podstawowe zadanie drugiej asystentki (tzw. asystentki krążącej / biernej) podczas pracy zespołowej na 6 rąk?',
+        options: [
+          'Obsługa strefy statycznej, przygotowywanie materiałów, podawanie dodatkowego sprzętu i prowadzenie dokumentacji bez przerywania aseptyki',
+          'Zastępowanie lekarza dentysty w trakcie opracowywania ubytków próchnicowych',
+          'Trzymanie ssaka i ślinociągu po tej samej stronie co asystentka czynna',
+          'Wyłącznie rejestrowanie kolejnych pacjentów w poczekalni'
+        ],
+        correctIndex: 0,
+        explanation: 'W metodzie pracy na 6 rąk (częstej w chirurgii, implantologii i złożonej endodoncji) asystentka czynna pozostaje ściśle przy polu zabiegowym, natomiast asystentka bierna (krążąca) obsługuje strefę niesterylną, zarabia materiały, reguluje sprzęt i prowadzi zapisy, co skraca czas zabiegu i chroni przed zakażeniami krzyżowymi.'
+      },
+      {
+        id: 'med01-erg-09',
+        category: 'Ergonomia i praca na 4 ręce',
+        question: 'W której sytuacji klinicznej NIE należy układać pacjenta w pełnej pozycji horyzontalnej (płasko na plecach)?',
+        options: [
+          'U pacjentki w zaawansowanej ciąży (ryzyko ucisku na żyłę główną dolną) oraz u osób z ciężką dusznością/niewydolnością oddechową',
+          'U młodego, zdrowego pacjenta podczas leczenia zachowawczego zęba 16',
+          'Podczas lakowania bruzd u zdrowego 8-letniego dziecka',
+          'Podczas wykonywania skalingu u pacjenta bez chorób współistniejących'
+        ],
+        correctIndex: 0,
+        explanation: 'Choć pozycja horyzontalna jest standardem ergonomii, u kobiet w III trymestrze ciąży leżenie płasko na plecach może powodować zespół żyły głównej dolnej (spadek ciśnienia, omdlenie) – należy je układać półleżąco z lekkim przechyleniem na lewy bok. Pozycja półsiedząca wskazana jest też przy astmie, POChP czy niewydolności krążenia.'
+      },
+      {
+        id: 'med01-erg-10',
+        category: 'Ergonomia i praca na 4 ręce',
+        question: 'Przez jaki podstawowy okres podmiot leczniczy ma obowiązek przechowywać indywidualną dokumentację medyczną pacjenta (licząc od końca roku kalendarzowego ostatniego wpisu)?',
+        options: [
+          '20 lat',
+          '5 lat',
+          '2 lata',
+          '10 lat dla całej dokumentacji bez wyjątków'
+        ],
+        correctIndex: 0,
+        explanation: 'Zgodnie z Ustawą o prawach pacjenta i Rzeczniku Praw Pacjenta podstawowy okres przechowywania indywidualnej dokumentacji medycznej wynosi 20 lat (licząc od końca roku kalendarzowego, w którym dokonano ostatniego wpisu). Krótsze terminy dotyczą m.in. skierowań (5 lat) oraz zdjęć RTG przechowywanych poza dokumentacją (10 lat), a dłuższy (30 lat) m.in. zgonu w wyniku uszkodzenia ciała lub zatrucia.'
+      }
+    ];
+
+    /* =====================================================================
+       2. ZARZĄDZANIE STANEM, NOTATKAMI I PERSYSTENCJA (localStorage)
+       ===================================================================== */
+    const STORAGE_KEY = 'med01_ios_pwa_v2';
+    const LEGACY_STORAGE_KEY = 'med01_ios_pwa_v1';
+
+    function createDefaultState() {
+      const byCategory = {};
+      CATEGORIES.forEach(c => {
+        byCategory[c] = { answered: 0, correct: 0 };
+      });
+      return {
+        theme: window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+        customQuestions: [],
+        mistakes: {},          // { [id]: { count, lastWrongText, lastTimestamp } }
+        bookmarks: [],         // [id, id, ...]
+        notes: {},             // { [id]: { text, updatedAt } }
+        stats: {
+          totalAnswered: 0,
+          totalCorrect: 0,
+          answeredIds: [],
+          byCategory
+        },
+        examHistory: [],       // [{ id, date, score, total, percent, passed, durationSec }]
+        autoRemoveMastered: true
+      };
+    }
+
+    function loadState() {
+      const defaults = createDefaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        const merged = {
+          ...defaults,
+          ...parsed,
+          mistakes: parsed.mistakes && typeof parsed.mistakes === 'object' ? parsed.mistakes : {},
+          bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
+          notes: parsed.notes && typeof parsed.notes === 'object' ? parsed.notes : {},
+          customQuestions: Array.isArray(parsed.customQuestions) ? parsed.customQuestions : [],
+          examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : [],
+          stats: {
+            ...defaults.stats,
+            ...(parsed.stats || {}),
+            answeredIds: Array.isArray(parsed.stats?.answeredIds) ? parsed.stats.answeredIds : [],
+            byCategory: {
+              ...defaults.stats.byCategory,
+              ...(parsed.stats?.byCategory || {})
+            }
+          }
+        };
+        return merged;
+      } catch (e) {
+        console.warn('Błąd odczytu stanu z localStorage:', e);
+        return defaults;
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Nie udało się zapisać stanu w localStorage:', e);
+      }
+    }
+
+    let appState = loadState();
+
+    // Zwraca połączoną bazę wszystkich pytań (50 wbudowanych + pytania dodane przez użytkownika)
+    function getAllQuestions() {
+      return [...DEFAULT_QUESTIONS, ...appState.customQuestions];
+    }
+
+    function getQuestionById(id) {
+      return getAllQuestions().find(q => q.id === id) || null;
+    }
+
+    // Zarządzanie notatkami do pytań
+    function getQuestionNote(questionId) {
+      return appState.notes[questionId]?.text || '';
+    }
+
+    function setQuestionNote(questionId, text) {
+      const trimmed = (text || '').trim();
+      if (!trimmed) {
+        delete appState.notes[questionId];
+      } else {
+        appState.notes[questionId] = {
+          text: trimmed,
+          updatedAt: new Date().toISOString()
+        };
+      }
+      saveState();
+    }
+
+    function getNotedQuestionIds() {
+      return Object.keys(appState.notes).filter(id => getQuestionById(id) && appState.notes[id]?.text);
+    }
+
+    /* =====================================================================
+       3. FUNKCJE POMOCNICZE UI, BEZPIECZEŃSTWO HTML I BLOKADA ZOOMU iOS
+       ===================================================================== */
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Algorytm Fishera-Yatesa do bezstronnego tasowania tablic
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Przygotowanie pytania do sesji z losowym wymieszaniem kolejności odpowiedzi A-D
+    function prepareSessionQuestion(q) {
+      const indexedOptions = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.correctIndex
+      }));
+      const shuffled = shuffleArray(indexedOptions);
+      return {
+        ...q,
+        shuffledOptions: shuffled.map(o => o.text),
+        shuffledCorrectIndex: shuffled.findIndex(o => o.isCorrect)
+      };
+    }
+
+    // Blokada przypadkowego zoomowania na iOS (gesturestart / podwójny stuk)
+    function initIosZoomGuards() {
+      ['gesturestart', 'gesturechange', 'gestureend'].forEach(evtName => {
+        document.addEventListener(evtName, function (e) {
+          e.preventDefault();
+        }, { passive: false });
+      });
+
+      let lastTouchEnd = 0;
+      document.addEventListener('touchend', function (e) {
+        const now = Date.now();
+        if (now - lastTouchEnd <= 280) {
+          const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+          if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
+            e.preventDefault();
+          }
+        }
+        lastTouchEnd = now;
+      }, { passive: false });
+    }
+
+    let toastTimer = null;
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const colors = {
+        info: 'bg-zinc-900/95 dark:bg-zinc-800/95 text-white border-white/10',
+        success: 'bg-emerald-600/95 text-white border-emerald-400/30',
+        error: 'bg-rose-600/95 text-white border-rose-400/30',
+        warning: 'bg-amber-500/95 text-white border-amber-300/30'
+      };
+      const icons = {
+        info: 'ℹ️',
+        success: '✅',
+        error: '⚠️',
+        warning: '💡'
+      };
+      container.innerHTML = `
+        <div class="animate-toast px-4 py-3 rounded-2xl border shadow-xl backdrop-blur-md flex items-center gap-2.5 text-[13px] font-semibold ${colors[type] || colors.info}">
+          <span class="text-base leading-none">${icons[type] || icons.info}</span>
+          <span class="leading-snug">${escapeHtml(message)}</span>
+        </div>
+      `;
+      container.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        container.classList.add('hidden');
+      }, 2800);
+    }
+
+    // Natywny odpowiednik alert() / confirm() w stylu iOS UIAlertController
+    function showIosDialog({ title, message, confirmText = 'OK', cancelText = null, destructive = false, onConfirm = null }) {
+      const overlay = document.getElementById('iosModalOverlay');
+      const box = document.getElementById('iosModalBox');
+
+      box.innerHTML = `
+        <div class="px-5 pt-5 pb-4 text-center">
+          <h3 class="text-[17px] font-bold tracking-tight text-black dark:text-white">${escapeHtml(title)}</h3>
+          <p class="text-[13px] text-zinc-600 dark:text-zinc-300 mt-1.5 leading-relaxed whitespace-pre-line">${escapeHtml(message)}</p>
+        </div>
+        <div class="border-t border-black/10 dark:border-white/10 grid ${cancelText ? 'grid-cols-2 divide-x divide-black/10 dark:divide-white/10' : 'grid-cols-1'}">
+          ${cancelText ? `
+            <button id="iosDialogCancel" type="button" class="py-3.5 text-[16px] font-normal text-iosBlue dark:text-iosBlueDark active:bg-black/5 dark:active:bg-white/5">
+              ${escapeHtml(cancelText)}
+            </button>
+          ` : ''}
+          <button id="iosDialogConfirm" type="button" class="py-3.5 text-[16px] font-semibold ${destructive ? 'text-iosRed dark:text-iosRedDark' : 'text-iosBlue dark:text-iosBlueDark'} active:bg-black/5 dark:active:bg-white/5">
+            ${escapeHtml(confirmText)}
+          </button>
+        </div>
+      `;
+
+      overlay.classList.remove('hidden');
+
+      const close = () => overlay.classList.add('hidden');
+
+      if (cancelText) {
+        document.getElementById('iosDialogCancel').onclick = close;
+      }
+      document.getElementById('iosDialogConfirm').onclick = () => {
+        close();
+        if (typeof onConfirm === 'function') onConfirm();
+      };
+    }
+
+    // Obsługa motywu Light / Dark Mode + dynamiczny kolor paska statusu iPhone'a
+    function applyTheme(theme) {
+      appState.theme = theme;
+      const htmlEl = document.documentElement;
+      const metaTheme = document.getElementById('themeColorMeta');
+      if (theme === 'dark') {
+        htmlEl.classList.add('dark');
+        if (metaTheme) metaTheme.setAttribute('content', '#000000');
+      } else {
+        htmlEl.classList.remove('dark');
+        if (metaTheme) metaTheme.setAttribute('content', '#F2F2F7');
+      }
+      saveState();
+    }
+
+    function updateTabBadges() {
+      const mistakeCount = Object.keys(appState.mistakes).filter(id => getQuestionById(id)).length;
+      const badge = document.getElementById('mistakesTabBadge');
+      if (mistakeCount > 0) {
+        badge.textContent = mistakeCount > 99 ? '99+' : String(mistakeCount);
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    /* =====================================================================
+       4. NAWIGACJA MIĘDZY ZAKŁADKAMI
+       ===================================================================== */
+    let currentTab = 'learn';
+    let selectedLearnCategory = 'Wszystkie';
+    let mistakesSubTab = 'mistakes'; // 'mistakes' | 'bookmarks' | 'notes'
+    let dbSearchQuery = '';
+    let dbCategoryFilter = 'Wszystkie';
+    let showCustomQuestionForm = false;
+
+    const TAB_HEADERS = {
+      learn: { title: 'MED.01 Pro', subtitle: 'Asystentka Stomatologiczna • CKE' },
+      mistakes: { title: 'Błędy i Notatki', subtitle: 'Twoje pomyłki, zakładki i notatki' },
+      database: { title: 'Baza Pytań', subtitle: 'Przeglądaj, dodawaj i importuj' },
+      stats: { title: 'Statystyki', subtitle: 'Analiza wyników z działów MED.01' }
+    };
+
+    function switchTab(tabName) {
+      if (tabName === 'quiz') {
+        startQuizSession({
+          mode: 'training',
+          category: selectedLearnCategory,
+          title: selectedLearnCategory === 'Wszystkie' ? 'Szybki Trening' : CATEGORY_SHORT[selectedLearnCategory]
+        });
+        return;
+      }
+
+      currentTab = tabName;
+      const headerInfo = TAB_HEADERS[tabName] || TAB_HEADERS.learn;
+      document.getElementById('headerTitle').textContent = headerInfo.title;
+      document.getElementById('headerSubtitle').textContent = headerInfo.subtitle;
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isTarget = btn.dataset.tab === tabName;
+        if (isTarget) {
+          btn.classList.remove('text-iosGray');
+          btn.classList.add('text-iosBlue', 'dark:text-iosBlueDark');
+        } else {
+          btn.classList.add('text-iosGray');
+          btn.classList.remove('text-iosBlue', 'dark:text-iosBlueDark');
+        }
+      });
+
+      const scrollContainer = document.getElementById('tabScrollContainer');
+      if (scrollContainer) scrollContainer.scrollTop = 0;
+
+      renderCurrentTab();
+    }
+
+    function renderCurrentTab() {
+      updateTabBadges();
+      const container = document.getElementById('tabContent');
+
+      if (currentTab === 'learn') {
+        container.innerHTML = renderLearnView();
+        bindLearnEvents();
+      } else if (currentTab === 'mistakes') {
+        container.innerHTML = renderMistakesView();
+        bindMistakesEvents();
+      } else if (currentTab === 'database') {
+        container.innerHTML = renderDatabaseView();
+        bindDatabaseEvents();
+      } else if (currentTab === 'stats') {
+        container.innerHTML = renderStatsView();
+        bindStatsEvents();
+      }
+    }
+
+    /* =====================================================================
+       5. WIDOK ZAKŁADKI 1: START (Z WIDOCZNYM LOGO + TRYBY NAUKI)
+       ===================================================================== */
+    function renderLearnView() {
+      const allQ = getAllQuestions();
+      const totalQ = allQ.length;
+      const filteredCount = selectedLearnCategory === 'Wszystkie'
+        ? totalQ
+        : allQ.filter(q => q.category === selectedLearnCategory).length;
+
+      const uniquePracticed = appState.stats.answeredIds.filter(id => getQuestionById(id)).length;
+      const accuracy = appState.stats.totalAnswered > 0
+        ? Math.round((appState.stats.totalCorrect / appState.stats.totalAnswered) * 100)
+        : 0;
+      const mistakeCount = Object.keys(appState.mistakes).filter(id => getQuestionById(id)).length;
+      const bookmarkCount = appState.bookmarks.filter(id => getQuestionById(id)).length;
+      const notesCount = getNotedQuestionIds().length;
+
+      // Parametry kołowego wykresu SVG
+      const radius = 32;
+      const circumference = 2 * Math.PI * radius;
+      const dashOffset = circumference - (accuracy / 100) * circumference;
+      const ringColor = accuracy >= 75 ? '#34C759' : (accuracy >= 50 ? '#007AFF' : '#FF9500');
+
+      const filterList = ['Wszystkie', ...CATEGORIES];
+
+      return `
+        <!-- WIDOCZNE LOGO APLIKACJI NA EKRANIE GŁÓWNYM (HERO BRAND MODULE) -->
+        <section class="relative overflow-hidden bg-iosCard dark:bg-iosCardDark rounded-[22px] p-4 shadow-sm border border-black/[0.04] dark:border-white/[0.06] animate-ios-in">
+          <div class="flex items-center gap-3.5">
+            <!-- Duży emblemat ząbka w zaokrąglonym kafelku squircle iOS spójny z ikoną na pulpicie -->
+            <div class="relative w-[68px] h-[68px] rounded-[18px] bg-gradient-to-br from-[#007AFF] via-[#009EFF] to-[#00C6FF] flex items-center justify-center shadow-lg shadow-iosBlue/25 flex-shrink-0">
+              <svg class="w-[54px] h-[54px]" viewBox="0 0 128 128" fill="none" aria-label="Logo ząbka MED.01 Pro">
+                <defs>
+                  <linearGradient id="heroToothGrad" x1="28" y1="24" x2="96" y2="108" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="80%" stop-color="#F2FAFF"/>
+                    <stop offset="100%" stop-color="#D7EDFF"/>
+                  </linearGradient>
+                  <filter id="heroShadow" x="-15%" y="-10%" width="130%" height="135%">
+                    <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#003278" flood-opacity="0.26"/>
+                  </filter>
+                </defs>
+                <!-- Ząbek wektorowy -->
+                <path filter="url(#heroShadow)" d="M64 34C54.5 34 48 27.8 38 29.5C25.2 31.7 21.5 44.5 23.8 59.5C26 73 30.5 84.5 34.4 98.5C36.6 106.2 41.6 110 46.6 109C52.2 107.8 55 97.8 57.8 89.4C59.8 83.2 61.6 81 64 81C66.4 81 68.2 83.2 70.2 89.4C73 97.8 75.8 107.8 81.4 109C86.4 110 91.4 106.2 93.6 98.5C97.5 84.5 102 73 104.2 59.5C106.5 44.5 102.8 31.7 90 29.5C80 27.8 73.5 34 64 34Z" fill="url(#heroToothGrad)"/>
+                <!-- Delikatny błysk na szkliwie -->
+                <path d="M35 41C31.5 49 31.2 56.5 33 63" stroke="#007AFF" stroke-opacity="0.16" stroke-width="3.2" stroke-linecap="round"/>
+                <!-- Plakietka medyczna z krzyżykiem -->
+                <circle cx="96" cy="31" r="14" fill="#34C759" stroke="#FFFFFF" stroke-width="3"/>
+                <rect x="93.5" y="24" width="5" height="14" rx="1.6" fill="#FFFFFF"/>
+                <rect x="89" y="28.5" width="14" height="5" rx="1.6" fill="#FFFFFF"/>
+              </svg>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h2 class="text-[22px] font-extrabold tracking-tight leading-tight text-black dark:text-white">MED.01 Pro</h2>
+                  <p class="text-[12.5px] font-medium text-iosGray leading-snug mt-0.5">Egzamin Zawodowy • Asystentka Stomatologiczna</p>
+                </div>
+                <!-- Przycisk szybkiej zmiany motywu bezpośrednio w karcie logo -->
+                <button id="heroThemeBtn" type="button" aria-label="Zmień tryb Jasny lub Ciemny" class="ios-tap px-2.5 py-1.5 rounded-xl bg-iosBg dark:bg-iosElevatedDark text-[11px] font-bold text-zinc-700 dark:text-zinc-200 flex items-center gap-1 flex-shrink-0">
+                  <span class="dark:hidden">🌙 Ciemny</span>
+                  <span class="hidden dark:inline">☀️ Jasny</span>
+                </button>
+              </div>
+
+              <!-- Wielkość bazy pytań -->
+              <div class="flex items-center gap-1.5 flex-wrap mt-2.5">
+                <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-iosBlue/12 dark:bg-iosBlueDark/20 text-iosBlue dark:text-iosBlueDark">
+                  <span>📚 ${totalQ} pytań w bazie CKE</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Karta podsumowania postępu z wykresem kołowym SVG -->
+        <section class="bg-iosCard dark:bg-iosCardDark rounded-ios p-4 shadow-sm border border-black/[0.04] dark:border-white/[0.06] animate-ios-in">
+          <div class="flex items-center gap-4">
+            <div class="relative w-[80px] h-[80px] flex-shrink-0 flex items-center justify-center">
+              <svg class="w-[80px] h-[80px] -rotate-90" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="${radius}" fill="none" stroke="currentColor" class="text-black/[0.07] dark:text-white/[0.1]" stroke-width="8"></circle>
+                <circle cx="40" cy="40" r="${radius}" fill="none" stroke="${ringColor}" stroke-width="8" stroke-linecap="round"
+                  stroke-dasharray="${circumference}" stroke-dashoffset="${dashOffset}" style="transition: stroke-dashoffset 0.6s ease;"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="text-[18px] font-bold leading-none">${accuracy}%</span>
+                <span class="text-[9px] font-semibold text-iosGray mt-0.5 uppercase">Wynik</span>
+              </div>
+            </div>
+
+            <div class="flex-1 min-w-0 grid grid-cols-2 gap-2">
+              <div class="bg-iosBg dark:bg-iosElevatedDark rounded-xl px-2.5 py-2">
+                <div class="text-[10px] text-iosGray font-medium">Przerobione</div>
+                <div class="text-[15px] font-bold mt-0.5">${uniquePracticed}<span class="text-[11px] font-normal text-iosGray"> / ${totalQ}</span></div>
+              </div>
+              <div class="bg-iosBg dark:bg-iosElevatedDark rounded-xl px-2.5 py-2">
+                <div class="text-[10px] text-iosGray font-medium">Błędy</div>
+                <div class="text-[15px] font-bold mt-0.5 ${mistakeCount > 0 ? 'text-iosRed dark:text-iosRedDark' : 'text-iosGreen dark:text-iosGreenDark'}">${mistakeCount}</div>
+              </div>
+              <div class="bg-iosBg dark:bg-iosElevatedDark rounded-xl px-2.5 py-1.5">
+                <div class="text-[10px] text-iosGray font-medium">Notatki</div>
+                <div class="text-[13px] font-bold text-amber-600 dark:text-amber-400">${notesCount}</div>
+              </div>
+              <div class="bg-iosBg dark:bg-iosElevatedDark rounded-xl px-2.5 py-1.5">
+                <div class="text-[10px] text-iosGray font-medium">Zakładki ★</div>
+                <div class="text-[13px] font-bold text-iosBlue dark:text-iosBlueDark">${bookmarkCount}</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Filtry kategorii (przewijane chipsy iOS) -->
+        <section>
+          <div class="flex items-center justify-between mb-2 px-1">
+            <h3 class="text-[12px] font-semibold uppercase tracking-wider text-iosGray">Dział tematyczny</h3>
+            <span class="text-[12px] text-iosGray font-medium">${filteredCount} pytań</span>
+          </div>
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4">
+            ${filterList.map(cat => {
+              const active = selectedLearnCategory === cat;
+              const label = cat === 'Wszystkie' ? 'Wszystkie działy' : (CATEGORY_SHORT[cat] || cat);
+              return `
+                <button type="button" data-learn-cat="${escapeHtml(cat)}"
+                  class="learn-cat-chip ios-tap whitespace-nowrap px-3.5 py-2 rounded-full text-[13px] font-semibold transition border ${
+                    active
+                      ? 'bg-iosBlue dark:bg-iosBlueDark text-white border-transparent shadow-sm'
+                      : 'bg-iosCard dark:bg-iosCardDark text-zinc-700 dark:text-zinc-200 border-black/[0.06] dark:border-white/[0.08]'
+                  }">
+                  ${escapeHtml(label)}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- Tryby nauki -->
+        <section class="space-y-3">
+          <h3 class="text-[12px] font-semibold uppercase tracking-wider text-iosGray px-1">Wybierz tryb nauki</h3>
+
+          <!-- Tryb 1: Szybki Trening -->
+          <button id="startTrainingBtn" type="button" class="ios-tap w-full text-left bg-iosCard dark:bg-iosCardDark rounded-ios p-4 shadow-sm border border-black/[0.04] dark:border-white/[0.06] flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-iosBlue/12 dark:bg-iosBlueDark/20 text-iosBlue dark:text-iosBlueDark flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <span class="text-[16px] font-bold">Szybki Trening (Losowe)</span>
+              <p class="text-[13px] text-iosGray leading-snug mt-0.5">
+                Losuje bez powtórek z wybranego działu. Od razu sprawdza, wyjaśnia i pozwala dodać własną notatkę.
+              </p>
+            </div>
+            <svg class="w-5 h-5 text-iosGray/60 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <!-- Tryb 2: Symulacja Egzaminu CKE -->
+          <button id="startExamBtn" type="button" class="ios-tap w-full text-left bg-iosCard dark:bg-iosCardDark rounded-ios p-4 shadow-sm border border-black/[0.04] dark:border-white/[0.06] flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-iosGreen/15 dark:bg-iosGreenDark/20 text-iosGreen dark:text-iosGreenDark flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[16px] font-bold">Symulacja Egzaminu CKE</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-iosGreen/15 text-emerald-700 dark:text-iosGreenDark">40 pytań • 60 min</span>
+              </div>
+              <p class="text-[13px] text-iosGray leading-snug mt-0.5">
+                Próg zdawalności 50%, stoper i mapa pytań. Błędy zapisują się automatycznie do poprawki.
+              </p>
+            </div>
+            <svg class="w-5 h-5 text-iosGray/60 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <!-- Tryb 3: Powtórka Błędów -->
+          <button id="startMistakesBtn" type="button" class="ios-tap w-full text-left bg-iosCard dark:bg-iosCardDark rounded-ios p-4 shadow-sm border border-black/[0.04] dark:border-white/[0.06] flex items-center gap-3.5 ${mistakeCount === 0 ? 'opacity-65' : ''}">
+            <div class="w-12 h-12 rounded-2xl bg-iosRed/12 dark:bg-iosRedDark/20 text-iosRed dark:text-iosRedDark flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-[16px] font-bold">Powtórka Błędów</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${mistakeCount > 0 ? 'bg-iosRed text-white' : 'bg-black/10 dark:bg-white/10 text-iosGray'}">
+                  ${mistakeCount} do poprawy
+                </span>
+              </div>
+              <p class="text-[13px] text-iosGray leading-snug mt-0.5">
+                ${mistakeCount > 0 ? 'Trenuj wyłącznie pytania, w których pojawiła się pomyłka.' : 'Brak zapisanych błędów — świetna robota!'}
+              </p>
+            </div>
+            <svg class="w-5 h-5 text-iosGray/60 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <!-- Szybkie skróty: Zakładki i Notatki -->
+          ${(bookmarkCount > 0 || notesCount > 0) ? `
+            <div class="grid ${bookmarkCount > 0 && notesCount > 0 ? 'grid-cols-2' : 'grid-cols-1'} gap-2.5">
+              ${bookmarkCount > 0 ? `
+                <button id="startBookmarksBtn" type="button" class="ios-tap text-left bg-iosCard dark:bg-iosCardDark rounded-ios p-3.5 shadow-sm border border-black/[0.04] dark:border-white/[0.06] flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center flex-shrink-0 text-[16px]">★</div>
+                  <div class="min-w-0">
+                    <div class="text-[14px] font-bold truncate">Zakładki</div>
+                    <div class="text-[11px] text-iosGray">${bookmarkCount} zapisanych</div>
+                  </div>
+                </button>
+              ` : ''}
+              ${notesCount > 0 ? `
+                <button id="openNotesShortcutBtn" type="button" class="ios-tap text-left bg-iosCard dark:bg-iosCardDark rounded-ios p-3.5 shadow-sm border border-black/[0.04] dark:border-white/[0.06] flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-iosBlue/12 text-iosBlue dark:text-iosBlueDark flex items-center justify-center flex-shrink-0 text-[15px]">📝</div>
+                  <div class="min-w-0">
+                    <div class="text-[14px] font-bold truncate">Moje Notatki</div>
+                    <div class="text-[11px] text-iosGray">${notesCount} z notatką</div>
+                  </div>
+                </button>
+              ` : ''}
+            </div>
+          ` : ''}
+        </section>
+
+        <!-- Wskazówka CKE -->
+        <section class="rounded-ios p-3.5 bg-iosBlue/[0.08] dark:bg-iosBlueDark/[0.14] border border-iosBlue/15 text-[12px] text-zinc-700 dark:text-zinc-300 leading-relaxed">
+          <div class="font-bold text-iosBlue dark:text-iosBlueDark mb-0.5 flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+            </svg>
+            Egzamin pisemny CKE MED.01
+          </div>
+          40 pytań jednokrotnego wyboru • 60 minut • minimum <strong>50% (20 pkt)</strong> do zdania. Pod każdym pytaniem możesz dodawać własne notatki, a w zakładce „Baza” rozbudowywać pulę ręcznie lub z pliku JSON.
+        </section>
+      `;
+    }
+
+    function bindLearnEvents() {
+      const heroThemeBtn = document.getElementById('heroThemeBtn');
+      if (heroThemeBtn) {
+        heroThemeBtn.onclick = () => {
+          applyTheme(appState.theme === 'dark' ? 'light' : 'dark');
+        };
+      }
+
+      document.querySelectorAll('.learn-cat-chip').forEach(btn => {
+        btn.onclick = () => {
+          selectedLearnCategory = btn.dataset.learnCat;
+          renderCurrentTab();
+        };
+      });
+
+      document.getElementById('startTrainingBtn').onclick = () => {
+        startQuizSession({
+          mode: 'training',
+          category: selectedLearnCategory,
+          title: selectedLearnCategory === 'Wszystkie' ? 'Szybki Trening' : CATEGORY_SHORT[selectedLearnCategory]
+        });
+      };
+
+      document.getElementById('startExamBtn').onclick = () => {
+        startQuizSession({
+          mode: 'exam',
+          category: 'Wszystkie',
+          title: 'Egzamin CKE MED.01'
+        });
+      };
+
+      document.getElementById('startMistakesBtn').onclick = () => {
+        const ids = Object.keys(appState.mistakes).filter(id => getQuestionById(id));
+        if (ids.length === 0) {
+          showToast('Nie masz jeszcze żadnych zapisanych błędów!', 'info');
+          return;
+        }
+        startQuizSession({
+          mode: 'mistakes',
+          questionIds: ids,
+          title: 'Powtórka Błędów'
+        });
+      };
+
+      const bmBtn = document.getElementById('startBookmarksBtn');
+      if (bmBtn) {
+        bmBtn.onclick = () => {
+          const ids = appState.bookmarks.filter(id => getQuestionById(id));
+          if (ids.length === 0) return;
+          startQuizSession({
+            mode: 'bookmarks',
+            questionIds: ids,
+            title: 'Powtórka Zakładek'
+          });
+        };
+      }
+
+      const notesBtn = document.getElementById('openNotesShortcutBtn');
+      if (notesBtn) {
+        notesBtn.onclick = () => {
+          mistakesSubTab = 'notes';
+          switchTab('mistakes');
+        };
+      }
+    }
+
+    /* =====================================================================
+       6. WIDOK ZAKŁADKI 2: DZIENNIK BŁĘDÓW, ZAKŁADEK I NOTATEK
+       ===================================================================== */
+    function renderMistakesView() {
+      const mistakeEntries = Object.entries(appState.mistakes)
+        .map(([id, data]) => ({ q: getQuestionById(id), data }))
+        .filter(item => item.q !== null)
+        .sort((a, b) => (b.data.count - a.data.count) || ((b.data.lastTimestamp || 0) - (a.data.lastTimestamp || 0)));
+
+      const bookmarkQuestions = appState.bookmarks
+        .map(id => getQuestionById(id))
+        .filter(q => q !== null);
+
+      const notedQuestions = getNotedQuestionIds()
+        .map(id => ({ q: getQuestionById(id), note: appState.notes[id] }))
+        .filter(item => item.q !== null)
+        .sort((a, b) => (b.note.updatedAt || '').localeCompare(a.note.updatedAt || ''));
+
+      return `
+        <!-- Segmented Control iOS (3 segmenty: Błędy | Zakładki | Notatki) -->
+        <div class="bg-black/[0.06] dark:bg-white/[0.1] p-1 rounded-xl grid grid-cols-3 gap-1">
+          <button type="button" data-subtab="mistakes" class="subtab-btn py-1.5 px-1.5 rounded-lg text-[12.5px] font-semibold transition truncate ${
+            mistakesSubTab === 'mistakes'
+              ? 'bg-iosCard dark:bg-iosElevatedDark text-black dark:text-white shadow-sm'
+              : 'text-iosGray'
+          }">
+            Błędy (${mistakeEntries.length})
+          </button>
+          <button type="button" data-subtab="bookmarks" class="subtab-btn py-1.5 px-1.5 rounded-lg text-[12.5px] font-semibold transition truncate ${
+            mistakesSubTab === 'bookmarks'
+              ? 'bg-iosCard dark:bg-iosElevatedDark text-black dark:text-white shadow-sm'
+              : 'text-iosGray'
+          }">
+            Zakładki (${bookmarkQuestions.length})
+          </button>
+          <button type="button" data-subtab="notes" class="subtab-btn py-1.5 px-1.5 rounded-lg text-[12.5px] font-semibold transition truncate ${
+            mistakesSubTab === 'notes'
+              ? 'bg-iosCard dark:bg-iosElevatedDark text-black dark:text-white shadow-sm'
+              : 'text-iosGray'
+          }">
+            Notatki (${notedQuestions.length})
+          </button>
+        </div>
+
+        ${mistakesSubTab === 'mistakes' ? `
+          <!-- Ustawienie automatycznego usuwania opanowanych pytań -->
+          <div class="bg-iosCard dark:bg-iosCardDark rounded-ios p-4 shadow-sm border border-black/[0.04] dark:border-white/[0.06] flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-[14px] font-semibold">Automatycznie usuwaj opanowane</div>
+              <div class="text-[12px] text-iosGray mt-0.5 leading-snug">
+                Gdy odpowiesz poprawnie w „Powtórce Błędów”, pytanie znika z listy.
+              </div>
+            </div>
+            <button id="autoRemoveSwitch" type="button" role="switch" aria-checked="${appState.autoRemoveMastered}" data-checked="${appState.autoRemoveMastered}"
+              class="ios-switch ${appState.autoRemoveMastered ? '' : 'bg-black/15 dark:bg-white/20'}">
+              <span class="ios-switch-thumb"></span>
+            </button>
+          </div>
+
+          ${mistakeEntries.length > 0 ? `
+            <div class="flex gap-2">
+              <button id="practiceAllMistakesBtn" type="button" class="ios-tap flex-1 py-3 px-4 rounded-2xl bg-iosRed dark:bg-iosRedDark text-white font-semibold text-[14px] shadow-sm">
+                Ćwicz wszystkie błędy (${mistakeEntries.length})
+              </button>
+              <button id="clearAllMistakesBtn" type="button" class="ios-tap py-3 px-3.5 rounded-2xl bg-iosCard dark:bg-iosCardDark text-iosRed dark:text-iosRedDark font-semibold text-[13px] border border-black/[0.06] dark:border-white/[0.08]">
+                Wyczyść
+              </button>
+            </div>
+
+            <div class="space-y-3">
+              ${mistakeEntries.map(({ q, data }) => {
+                const catClass = CATEGORY_COLORS[q.category] || 'bg-slate-500/10 text-slate-600';
+                const noteText = getQuestionNote(q.id);
+                return `
+                  <article class="bg-iosCard dark:bg-iosCardDark rounded-ios p-4 shadow-sm border border-black/[0.04] dark:border-white/[0.06] space-y-2.5 animate-ios-in">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${catClass}">${escapeHtml(CATEGORY_SHORT[q.category] || q.category)}</span>
+                      <div class="flex items-center gap-1.5">
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-iosRed/12 text-iosRed dark:text-iosRedDark">
+                          Błąd ×${data.count}
+                        </span>
+                        <button type="button" data-remove-mistake="${escapeHtml(q.id)}" title="Usuń z listy błędów"
+                          class="remove-mistake-btn ios-tap w-7 h-7 rounded-full bg-black/[0.05] dark:bg-white/[0.08] text-iosGray hover:text-iosRed flex items-center justify-center text-[13px]">
+                          ✕
+                        </button>
+                      </div>
+                    </div>
+
+                    <p class="text-[14.5px] font-semibold leading-snug">${escapeHtml(q.question)}</p>
+
+                    ${data.lastWrongText ? `
+                      <div class="p-2.5 rounded-xl bg-iosRed/[0.08] dark:bg-iosRedDark/[0.14] text-[12.5px]">
+                        <span class="font-bold text-iosRed dark:text-iosRedDark">Twoja błędna odpowiedź:</span>
+                        <span class="text-zinc-700 dark:text-zinc-300"> ${escapeHtml(data.lastWrongText)}</span>
+                      </div>
+                    ` : ''}
+
+                    <div class="p-2.5 rounded-xl bg-iosGreen/[0.1] dark:bg-iosGreenDark/[0.15] text-[12.5px]">
+                      <span class="font-bold text-emerald-700 dark:text-iosGreenDark">Poprawna odpowiedź:</span>
+                      <span class="text-zinc-800 dark:text-zinc-200 font-medium"> ${escapeHtml(q.options[q.correctIndex])}</span>
+                    </div>
+
+                    ${noteText ? `
+                      <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-[12px] text-zinc-700 dark:text-zinc-200">
+                        <span class="font-bold text-amber-600 dark:text-amber-400">📝 Twoja notatka:</span> ${escapeHtml(noteText)}
+                      </div>
+                    ` : ''}
+
+                    <details class="group pt-1">
+                      <summary class="cursor-pointer text-[12.5px] font-semibold text-iosBlue dark:text-iosBlueDark select-none list-none flex items-center gap-1">
+                        <span>Pokaż pełne wyjaśnienie CKE</span>
+                        <span class="transition-transform group-open:rotate-180">▾</span>
+                      </summary>
+                      <p class="mt-2 text-[12.5px] text-zinc-600 dark:text-zinc-300 leading-relaxed bg-iosBg dark:bg-iosElevatedDark p-3 rounded-xl">
+                        ${escapeHtml(q.explanation)}
+                      </p>
+                    </details>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          ` : `
+            <div class="bg-iosCard dark:bg-iosCardDark rounded-ios p-8 text-center shadow-sm border border-black/[0.04] dark:border-white/[0.06]">
+              <div class="text-4xl mb-2">🎉</div>
+              <h3 class="text-[16px] font-bold">Brak zapisanych błędów!</h3>
+              <p class="text-[13px] text-iosGray mt-1 leading-relaxed">
+                Każda pomyłka z treningu lub symulacji egzaminu CKE trafi tutaj automatycznie wraz z pełnym wyjaśnieniem.
+              </p>
+            </div>
+          `}
+        ` : mistakesSubTab === 'bookmarks' ? `
+          ${bookmarkQuestions.length > 0 ? `
+            <button id="practiceBookmarksBtn" type="button" class="ios-tap w-full py-3 px-4 rounded-2xl bg-iosBlue dark:bg-iosBlueDark text-white font-semibold text-[14px] shadow-sm">
+              Ćwicz zapisane zakładki (${bookmarkQuestions.length})
+            </button>
+            <div class="space-y-3">
+              ${bookmarkQuestions.map(q => {
+                const catClass = CATEGORY_COLORS[q.category] || 'bg-slate-500/10 text-slate-600';
+                const noteText = getQuestionNote(q.id);
+                return `
+                  <article class="bg-iosCard dark:bg-iosCardDark rounded-ios p-4 shadow-sm border border-black/[0.04] dark:border-white/[0.06] space-y-2.5 animate-ios-in">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${catClass}">${escapeHtml(CATEGORY_SHORT[q.category] || q.category)}</span>
+                      <button type="button" data-unbookmark="${escapeHtml(q.id)}" class="unbookmark-btn ios-tap text-amber-500 text-[18px] leading-none px-1" title="Usuń z zakładek">★</button>
+                    </div>
+                    <p class="text-[14.5px] font-semibold leading-snug">${escapeHtml(q.question)}</p>
+                    <div class="p-2.5 rounded-xl bg-iosGreen/[0.1] dark:bg-iosGreenDark/[0.15] text-[12.5px]">
+                      <span class="font-bold text-emerald-700 dark:text-iosGreenDark">Odpowiedź:</span>
+                      <span class="font-medium"> ${escapeHtml(q.options[q.correctIndex])}</span>
+                    </div>
+                    ${noteText ? `
+                      <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-[12px] text-zinc-700 dark:text-zinc-200">
+                        <span class="font-bold text-amber-600 dark:text-amber-400">📝 Notatka:</span> ${escapeHtml(noteText)}
+                      </div>
+                    ` : ''}
+                    <p class="text-[12.5px] text-zinc-600 dark:text-zinc-300 leading-relaxed bg-iosBg dark:bg-iosElevatedDark p-3 rounded-xl">
+                      ${escapeHtml(q.explanation)}
+                    </p>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          ` : `
+            <div class="bg-iosCard dark:bg-iosCardDark rounded-ios p-8 text-center shadow-sm border border-black/[0.04] dark:border-white/[0.06]">
+              <div class="text-4xl mb-2">☆</div>
+              <h3 class="text-[16px] font-bold">Brak zakładek</h3>
+              <p class="text-[13px] text-iosGray mt-1 leading-relaxed">
+                Podczas rozwiązywania testu stuknij gwiazdkę ★ w prawym górnym rogu pytania, aby zapisać je do szybkiej powtórki.
+              </p>
+            </div>
+          `}
+        ` : `
+          <!-- PODZAKŁADKA: MOJE NOTATKI DO PYTAŃ -->
+          ${notedQuestions.length > 0 ? `
+            <button id="practiceNotedBtn" type="button" class="ios-tap w-full py-3 px-4 rounded-2xl bg-amber-500 text-white font-semibold text-[14px] shadow-sm">
+              Ćwicz pytania z notatkami (${notedQuestions.length})
+            </button>
+            <div class="space-y-3">
+              ${notedQuestions.map(({ q, note }) => {
+                const catClass = CATEGORY_COLORS[q.category] || 'bg-slate-500/10 text-slate-600';
+                return `
+                  <article class="bg-iosCard dark:bg-iosCardDark rounded-ios p-4 shadow-sm border border-black/[0.04] dark:border-white/[0.06] space-y-2.5 animate-ios-in">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${catClass}">${escapeHtml(CATEGORY_SHORT[q.category] || q.category)}</span>
+                      <button type="button" data-delete-note="${escapeHtml(q.id)}" title="Usuń notatkę"
+                        class="delete-note-btn ios-tap text-[11px] font-semibold px-2.5 py-1 rounded-full bg-iosRed/10 text-iosRed dark:text-iosRedDark">
+                        Usuń notatkę
+                      </button>
+                    </div>
+                    <p class="text-[14.5px] font-semibold leading-snug">${escapeHtml(q.question)}</p>
+                    <div class="p-2.5 rounded-xl bg-iosGreen/[0.1] dark:bg-iosGreenDark/[0.15] text-[12.5px]">
+                      <span class="font-bold text-emerald-700 dark:text-iosGreenDark">Poprawna odpowiedź:</span>
+                      <span class="font-medium"> ${escapeHtml(q.options[q.correctIndex])}</span>
+                    </div>
+                    <!-- Edytowalne pole notatki (16px - brak zoomu na iOS) -->
+                    <div class="space-y-1.5 pt-1">
+                      <label class="block text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">📝 Twoja notatka (zapisuje się automatycznie)</label>
+                      <textarea rows="2" data-edit-note="${escapeHtml(q.id)}" placeholder="Wpisz własne skojarzenie lub skrót..."
+                        class="edit-note-area w-full p-3 rounded-xl bg-amber-500/[0.08] dark:bg-amber-500/[0.12] border border-amber-500/25 text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500">${escapeHtml(note.text)}</textarea>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          ` : `
+            <div class="bg-iosCard dark:bg-iosCardDark rounded-ios p-8 text-center shadow-sm border border-black/[0.04] dark:border-white/[0.06]">
+              <div class="text-4xl mb-2">📝</div>
+              <h3 class="text-[16px] font-bold">Brak własnych notatek</h3>
+              <p class="text-[13px] text-iosGray mt-1 leading-relaxed">
+                Podczas treningu lub w zakładce „Baza” możesz dopisać swoją notatkę do dowolnego pytania — np. własny sposób na zapamiętanie wzoru lub stężenia.
+              </p>
+            </div>
+          `}
+        `}
+      `;
+    }
+
+    function bindMistakesEvents() {
+      document.querySelectorAll('.subtab-btn').forEach(btn => {
+        btn.onclick = () => {
+          mistakesSubTab = btn.dataset.subtab;
+          renderCurrentTab();
+        };
+      });
+
+      const autoSwitch = document.getElementById('autoRemoveSwitch');
+      if (autoSwitch) {
+        autoSwitch.onclick = () => {
+          appState.autoRemoveMastered = !appState.autoRemoveMastered;
+          saveState();
+          renderCurrentTab();
+        };
+      }
+
+      const practiceAllBtn = document.getElementById('practiceAllMistakesBtn');
+      if (practiceAllBtn) {
+        practiceAllBtn.onclick = () => {
+          const ids = Object.keys(appState.mistakes).filter(id => getQuestionById(id));
+          startQuizSession({ mode: 'mistakes', questionIds: ids, title: 'Powtórka Błędów' });
+        };
+      }
+
+      const clearAllBtn = document.getElementById('clearAllMistakesBtn');
+      if (clearAllBtn) {
+        clearAllBtn.onclick = () => {
+          showIosDialog({
+            title: 'Wyczyścić dziennik błędów?',
+            message: 'Wszystkie zapisane pomyłki zostaną usunięte z listy powtórek.',
+            confirmText: 'Wyczyść',
+            cancelText: 'Anuluj',
+            destructive: true,
+            onConfirm: () => {
+              appState.mistakes = {};
+              saveState();
+              renderCurrentTab();
+              showToast('Wyczyszczono dziennik błędów', 'info');
+            }
+          });
+        };
+      }
+
+      document.querySelectorAll('.remove-mistake-btn').forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.removeMistake;
+          delete appState.mistakes[id];
+          saveState();
+          renderCurrentTab();
+          showToast('Usunięto z listy błędów', 'info');
+        };
+      });
+
+      const practiceBmBtn = document.getElementById('practiceBookmarksBtn');
+      if (practiceBmBtn) {
+        practiceBmBtn.onclick = () => {
+          const ids = appState.bookmarks.filter(id => getQuestionById(id));
+          startQuizSession({ mode: 'bookmarks', questionIds: ids, title: 'Powtórka Zakładek' });
+        };
+      }
+
+      document.querySelectorAll('.unbookmark-btn').forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.unbookmark;
+          appState.bookmarks = appState.bookmarks.filter(b => b !== id);
+          saveState();
+          renderCurrentTab();
+          showToast('Usunięto z zakładek', 'info');
+        };
+      });
+
+      const practiceNotedBtn = document.getElementById('practiceNotedBtn');
+      if (practiceNotedBtn) {
+        practiceNotedBtn.onclick = () => {
+          const ids = getNotedQuestionIds();
+          startQuizSession({ mode: 'bookmarks', questionIds: ids, title: 'Pytania z notatkami' });
+        };
+      }
+
+      document.querySelectorAll('.delete-note-btn').forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.deleteNote;
+          setQuestionNote(id, '');
+          renderCurrentTab();
+          showToast('Usunięto notatkę', 'info');
+        };
+      });
+
+      document.querySelectorAll('.edit-note-area').forEach(area => {
+        area.addEventListener('input', () => {
+          setQuestionNote(area.dataset.editNote, area.value);
+        });
+      });
+    }
+
+    /* =====================================================================
+       7. WIDOK ZAKŁADKI 3: BAZA PYTAŃ + DODAWANIE WŁASNYCH PYTAŃ + IMPORT JSON
+       ===================================================================== */
+    function renderDatabaseView() {
+      const allQ = getAllQuestions();
+      const query = dbSearchQuery.trim().toLowerCase();
+      const filtered = allQ.filter(q => {
+        const matchCat = dbCategoryFilter === 'Wszystkie' || q.category === dbCategoryFilter;
+        const noteText = getQuestionNote(q.id).toLowerCase();
+        const matchText = !query ||
+          q.question.toLowerCase().includes(query) ||
+          q.explanation.toLowerCase().includes(query) ||
+          noteText.includes(query) ||
+          q.options.some(opt => opt.toLowerCase().includes(query));
+        return matchCat && matchText;
+      });
+
+      const filterList = ['Wszystkie', ...CATEGORIES];
+
+      return `
+        <!-- Pasek wyszukiwania iOS (font-size 16px zabezpiecza przed zoomem) -->
+        <div class="relative">
+          <svg class="w-4 h-4 text-iosGray absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input id="dbSearchInput" type="search" value="${escapeHtml(dbSearchQuery)}" placeholder="Szukaj pytania, pojęcia, narzędzia lub notatki..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-black/[0.06] dark:bg-white/[0.1] text-black dark:text-white placeholder:text-iosGray focus:outline-none focus:ring-2 focus:ring-iosBlue dark:focus:ring-iosBlueDark" />
+        </div>
+
+        <!-- Filtry kategorii -->
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4">
+          ${filterList.map(cat => {
+            const active = dbCategoryFilter === cat;
+            const label = cat === 'Wszystkie' ? `Wszystkie (${allQ.length})` : (CATEGORY_SHORT[cat] || cat);
+            return `
+              <button type="button" data-db-cat="${escapeHtml(cat)}"
+                class="db-cat-chip ios-tap whitespace-nowrap px-3 py-1.5 rounded-full text-[12px] font-semibold border ${
+                  active
+                    ? 'bg-iosBlue dark:bg-iosBlueDark text-white border-transparent'
+                    : 'bg-iosCard dark:bg-iosCardDark text-zinc-700 dark:text-zinc-200 border-black/[0.06] dark:border-white/[0.08]'
+                }">
+                ${escapeHtml(label)}
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Rozbudowa bazy: Dodaj własne pytanie ręcznie + Import/Eksport JSON -->
+        <section class="bg-iosCard dark:bg-iosCardDark rounded-ios p-4 shadow-sm border border-black/[0.04] dark:border-white/[0.06] space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-[15px] font-bold">Rozbudowa bazy pytań</h3>
+              <p class="text-[12px] text-iosGray mt-0.5">
+                W bazie: <strong>${allQ.length}</strong> pytań (${appState.customQuestions.length} własnych)
+              </p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="toggleAddQuestionBtn" type="button" class="ios-tap px-3 py-1.5 rounded-xl bg-iosGreen/15 dark:bg-iosGreenDark/20 text-emerald-700 dark:text-iosGreenDark text-[12px] font-bold">
+                ${showCustomQuestionForm ? '✕ Zamknij' : '+ Dodaj pytanie'}
+              </button>
+              <button id="exportJsonBtn" type="button" class="ios-tap px-3 py-1.5 rounded-xl bg-iosBlue/12 dark:bg-iosBlueDark/20 text-iosBlue dark:text-iosBlueDark text-[12px] font-bold">
+                Eksport
+              </button>
+            </div>
+          </div>
+
+          <!-- Formularz ręcznego dodawania własnego pytania (16px na wszystkich polach - brak zoomu iOS) -->
+          ${showCustomQuestionForm ? `
+            <form id="addCustomQuestionForm" class="p-3.5 rounded-2xl bg-iosBg dark:bg-iosElevatedDark space-y-2.5 border border-black/[0.06] dark:border-white/[0.08] animate-ios-in">
+              <div class="text-[13px] font-bold text-iosBlue dark:text-iosBlueDark">Nowe pytanie do bazy MED.01</div>
+              <div>
+                <label class="block text-[11px] font-semibold text-iosGray mb-1">Dział tematyczny</label>
+                <select id="newQCategory" class="w-full p-2.5 rounded-xl bg-iosCard dark:bg-iosCardDark text-black dark:text-white border border-black/10 dark:border-white/10">
+                  ${CATEGORIES.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-iosGray mb-1">Treść pytania</label>
+                <textarea id="newQText" rows="2" required placeholder="Wpisz treść pytania egzaminacyjnego..."
+                  class="w-full p-2.5 rounded-xl bg-iosCard dark:bg-iosCardDark text-black dark:text-white border border-black/10 dark:border-white/10"></textarea>
+              </div>
+              <div class="space-y-2">
+                <label class="block text-[11px] font-semibold text-iosGray">Odpowiedzi A–D (zaznacz poprawną)</label>
+                ${['A', 'B', 'C', 'D'].map((letter, idx) => `
+                  <div class="flex items-center gap-2">
+                    <input type="radio" name="newQCorrect" value="${idx}" ${idx === 0 ? 'checked' : ''} class="w-5 h-5 accent-iosGreen flex-shrink-0" />
+                    <input type="text" id="newQOpt${idx}" required placeholder="Odpowiedź ${letter}..."
+                      class="w-full p-2 rounded-xl bg-iosCard dark:bg-iosCardDark text-black dark:text-white border border-black/10 dark:border-white/10" />
+                  </div>
+                `).join('')}
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-iosGray mb-1">Wyjaśnienie merytoryczne</label>
+                <textarea id="newQExp" rows="2" required placeholder="Dlaczego ta odpowiedź jest poprawna..."
+                  class="w-full p-2.5 rounded-xl bg-iosCard dark:bg-iosCardDark text-black dark:text-white border border-black/10 dark:border-white/10"></textarea>
+              </div>
+              <button type="submit" class="ios-tap w-full py-3 rounded-xl bg-iosBlue dark:bg-iosBlueDark text-white font-bold text-[14px]">
+                Zapisz pytanie w bazie
+              </button>
+            </form>
+          ` : ''}
+
+          <div class="flex gap-2">
+            <label for="importJsonInput" class="ios-tap flex-1 py-2.5 px-3 rounded-xl bg-iosBg dark:bg-iosElevatedDark text-center text-[13px] font-semibold cursor-pointer border border-dashed border-iosBlue/40 text-iosBlue dark:text-iosBlueDark">
+              📥 Importuj plik .JSON
+            </label>
+            <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+
+            <button id="showJsonSchemaBtn" type="button" class="ios-tap py-2.5 px-3 rounded-xl bg-iosBg dark:bg-iosElevatedDark text-[13px] font-semibold text-iosGray">
+              Format JSON
+            </button>
+          </div>
+        </section>
+
+        <!-- Lista przefiltrowanych pytań -->
+        <div class="flex items-center justify-between px-1">
+          <span class="text-[12px] font-semibold uppercase tracking-wider text-iosGray">Wyniki (${filtered.length})</span>
+          ${query ? `<button id="clearDbSearchBtn" type="button" class="text-[12px] font-semibold text-iosBlue dark:text-iosBlueDark">Wyczyść filtr</button>` : ''}
+        </div>
+
+        <div class="space-y-3">
+          ${filtered.length > 0 ? filtered.map((q, index) => {
+            const catClass = CATEGORY_COLORS[q.category] || 'bg-slate-500/10 text-slate-600';
+            const isCustom = q.id.startsWith('custom-');
+            const noteText = getQuestionNote(q.id);
+            return `
+              <details class="group bg-iosCard dark:bg-iosCardDark rounded-ios shadow-sm border border-black/[0.04] dark:border-white/[0.06] overflow-hidden">
+                <summary class="p-4 cursor-pointer list-none select-none space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="text-[11px] font-bold text-iosGray">#${index + 1}</span>
+                      <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${catClass}">${escapeHtml(CATEGORY_SHORT[q.category] || q.category)}</span>
+                      ${isCustom ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">Własne</span>` : ''}
+                      ${noteText ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-iosBlue/12 text-iosBlue dark:text-iosBlueDark">📝 Notatka</span>` : ''}
+                    </div>
+                    <span class="text-iosGray text-xs transition-transform group-open:rotate-180">▾</span>
+                  </div>
+                  <p class="text-[14px] font-semibold leading-snug text-black dark:text-white">${escapeHtml(q.question)}</p>
+                </summary>
+
+                <div class="px-4 pb-4 pt-1 border-t border-black/[0.05] dark:border-white/[0.06] space-y-2.5">
+                  <div class="space-y-1.5 pt-2">
+                    ${q.options.map((opt, idx) => {
+                      const isCorrect = idx === q.correctIndex;
+                      const letter = ['A', 'B', 'C', 'D'][idx] || '';
+                      return `
+                        <div class="px-3 py-2 rounded-xl text-[12.5px] flex items-start gap-2 ${
+                          isCorrect
+                            ? 'bg-iosGreen/15 dark:bg-iosGreenDark/20 text-emerald-900 dark:text-emerald-200 font-semibold'
+                            : 'bg-iosBg dark:bg-iosElevatedDark text-zinc-600 dark:text-zinc-300'
+                        }">
+                          <span class="font-bold">${letter}.</span>
+                          <span class="flex-1">${escapeHtml(opt)}</span>
+                          ${isCorrect ? '<span class="text-iosGreen dark:text-iosGreenDark font-bold">✓</span>' : ''}
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  <div class="p-3 rounded-xl bg-iosBlue/[0.07] dark:bg-iosBlueDark/[0.12] text-[12.5px] text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                    <span class="font-bold text-iosBlue dark:text-iosBlueDark">Wyjaśnienie: </span>${escapeHtml(q.explanation)}
+                  </div>
+
+                  <!-- Własna notatka w bazie pytań -->
+                  <div class="pt-1 space-y-1">
+                    <label class="block text-[11px] font-bold text-amber-600 dark:text-amber-400">📝 Twoja notatka do pytania</label>
+                    <textarea rows="2" data-db-note="${escapeHtml(q.id)}" placeholder="Dopisz własną notatkę lub mnemotechnikę..."
+                      class="db-note-area w-full p-2.5 rounded-xl bg-iosBg dark:bg-iosElevatedDark text-black dark:text-white border border-black/[0.08] dark:border-white/[0.1] focus:outline-none focus:ring-2 focus:ring-iosBlue">${escapeHtml(noteText)}</textarea>
+                  </div>
+
+                  ${isCustom ? `
+                    <div class="flex justify-end pt-1">
+                      <button type="button" data-delete-custom="${escapeHtml(q.id)}" class="delete-custom-btn ios-tap text-[12px] font-semibold text-iosRed dark:text-iosRedDark px-2.5 py-1 rounded-lg bg-iosRed/10">
+                        Usuń własne pytanie
+                      </button>
+                    </div>
+                  ` : ''}
+                </div>
+              </details>
+            `;
+          }).join('') : `
+            <div class="bg-iosCard dark:bg-iosCardDark rounded-ios p-8 text-center shadow-sm">
+              <p class="text-[14px] font-semibold">Brak pytań pasujących do wyszukiwania</p>
+              <p class="text-[12px] text-iosGray mt-1">Spróbuj wpisać inne słowo kluczowe lub zmienić dział.</p>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function bindDatabaseEvents() {
+      const searchInput = document.getElementById('dbSearchInput');
+      if (searchInput) {
+        searchInput.oninput = (e) => {
+          dbSearchQuery = e.target.value;
+          const pos = e.target.selectionStart;
+          renderCurrentTab();
+          const newInput = document.getElementById('dbSearchInput');
+          if (newInput) {
+            newInput.focus();
+            newInput.setSelectionRange(pos, pos);
+          }
+        };
+      }
+
+      const clearBtn = document.getElementById('clearDbSearchBtn');
+      if (clearBtn) {
+        clearBtn.onclick = () => {
+          dbSearchQuery = '';
+          dbCategoryFilter = 'Wszystkie';
+          renderCurrentTab();
+        };
+      }
+
+      document.querySelectorAll('.db-cat-chip').forEach(btn => {
+        btn.onclick = () => {
+          dbCategoryFilter = btn.dataset.dbCat;
+          renderCurrentTab();
+        };
+      });
+
+      const toggleAddBtn = document.getElementById('toggleAddQuestionBtn');
+      if (toggleAddBtn) {
+        toggleAddBtn.onclick = () => {
+          showCustomQuestionForm = !showCustomQuestionForm;
+          renderCurrentTab();
+        };
+      }
+
+      const addForm = document.getElementById('addCustomQuestionForm');
+      if (addForm) {
+        addForm.onsubmit = (e) => {
+          e.preventDefault();
+          const category = document.getElementById('newQCategory').value;
+          const question = document.getElementById('newQText').value.trim();
+          const options = [0, 1, 2, 3].map(i => document.getElementById(`newQOpt${i}`).value.trim());
+          const correctRadio = document.querySelector('input[name="newQCorrect"]:checked');
+          const correctIndex = correctRadio ? Number(correctRadio.value) : 0;
+          const explanation = document.getElementById('newQExp').value.trim();
+
+          if (!question || options.some(o => !o) || !explanation) {
+            showToast('Uzupełnij wszystkie pola nowego pytania', 'warning');
+            return;
+          }
+
+          appState.customQuestions.unshift({
+            id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            category,
+            question,
+            options,
+            correctIndex,
+            explanation
+          });
+          saveState();
+          showCustomQuestionForm = false;
+          renderCurrentTab();
+          showToast('Dodano własne pytanie do bazy!', 'success');
+        };
+      }
+
+      document.querySelectorAll('.db-note-area').forEach(area => {
+        area.addEventListener('input', () => {
+          setQuestionNote(area.dataset.dbNote, area.value);
+        });
+      });
+
+      document.querySelectorAll('.delete-custom-btn').forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.deleteCustom;
+          appState.customQuestions = appState.customQuestions.filter(q => q.id !== id);
+          delete appState.mistakes[id];
+          delete appState.notes[id];
+          appState.bookmarks = appState.bookmarks.filter(b => b !== id);
+          saveState();
+          renderCurrentTab();
+          showToast('Usunięto własne pytanie', 'info');
+        };
+      });
+
+      const exportBtn = document.getElementById('exportJsonBtn');
+      if (exportBtn) {
+        exportBtn.onclick = () => {
+          const dataStr = JSON.stringify(getAllQuestions(), null, 2);
+          const blob = new Blob([dataStr], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `baza-pytan-med01-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Wyeksportowano bazę pytań do JSON', 'success');
+        };
+      }
+
+      const schemaBtn = document.getElementById('showJsonSchemaBtn');
+      if (schemaBtn) {
+        schemaBtn.onclick = () => {
+          showIosDialog({
+            title: 'Struktura pliku JSON',
+            message: 'Plik powinien zawierać tablicę obiektów:\n[\n  {\n    "category": "Instrumentarium",\n    "question": "Treść pytania?",\n    "options": ["A", "B", "C", "D"],\n    "correctIndex": 0,\n    "explanation": "Dlaczego A jest poprawne"\n  }\n]',
+            confirmText: 'Rozumiem'
+          });
+        };
+      }
+
+      const importInput = document.getElementById('importJsonInput');
+      if (importInput) {
+        importInput.onchange = (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              if (!Array.isArray(parsed)) {
+                throw new Error('Plik JSON musi zawierać tablicę pytań.');
+              }
+              const existingTexts = new Set(getAllQuestions().map(q => q.question.trim().toLowerCase()));
+              let added = 0;
+
+              parsed.forEach((item, idx) => {
+                if (
+                  item &&
+                  typeof item.question === 'string' &&
+                  Array.isArray(item.options) &&
+                  item.options.length === 4 &&
+                  typeof item.correctIndex === 'number' &&
+                  item.correctIndex >= 0 &&
+                  item.correctIndex <= 3
+                ) {
+                  const normalizedQ = item.question.trim();
+                  if (!existingTexts.has(normalizedQ.toLowerCase())) {
+                    existingTexts.add(normalizedQ.toLowerCase());
+                    const validCategory = CATEGORIES.includes(item.category) ? item.category : CATEGORIES[0];
+                    appState.customQuestions.push({
+                      id: `custom-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+                      category: validCategory,
+                      question: normalizedQ,
+                      options: item.options.map(o => String(o).trim()),
+                      correctIndex: item.correctIndex,
+                      explanation: typeof item.explanation === 'string' && item.explanation.trim()
+                        ? item.explanation.trim()
+                        : 'Poprawna odpowiedź zgodna z kluczem egzaminacyjnym CKE MED.01.'
+                    });
+                    added++;
+                  }
+                }
+              });
+
+              if (added > 0) {
+                saveState();
+                renderCurrentTab();
+                showToast(`Zaimportowano ${added} nowych pytań!`, 'success');
+              } else {
+                showToast('Brak nowych, unikalnych pytań w pliku', 'warning');
+              }
+            } catch (err) {
+              showIosDialog({
+                title: 'Błąd importu JSON',
+                message: 'Nie udało się odczytać pliku. Sprawdź poprawność składni JSON i wymagane pola.',
+                confirmText: 'Zamknij'
+              });
+            }
+          };
+          reader.readAsText(file);
+        };
+      }
+    }
+
+    /* =====================================================================
+       8. WIDOK ZAKŁADKI 4: STATYSTYKI WYNIKÓW I HISTORIA EGZAMINÓW
+       ===================================================================== */
+    function renderStatsView() {
+      const totalAns = appState.stats.totalAnswered;
+      const totalCorr = appState.stats.totalCorrect;
+      const overallPct = totalAns > 0 ? Math.round((totalCorr / totalAns) * 100) : 0;
+      const mistakeCount = Object.keys(appState.mistakes).filter(id => getQuestionById(id)).length;
+      const notesCount = getNotedQuestionIds().length;
+
+      return `
+        <!-- Podsumowanie ogólne -->
+        <section class="grid grid-cols-2 gap-3 animate-ios-in">
+          <div class="bg-iosCard dark:bg-iosCardDark rounded-ios p-4 shadow-sm border border-black/[0.04] dark:border-white/[0.06]">
+            <div class="text-[12px] text-iosGray font-medium">Skuteczność ogólna</div>
+            <div class="text-[28px] font-bold mt-1 ${overallPct >= 50 ? 'text-iosGreen dark:text-iosGreenDark' : 'text-iosBlue dark:text-iosBlueDark'}">${overallPct}%</div>
+            <div class="text-[11px] text-iosGray mt-0.5">${totalCorr} z ${totalAns} odpowiedzi</div>
+          </div>
+
+          <div class="bg-iosCard dark:bg-iosCardDark rounded-ios p-4 shadow-sm border border-black/[0.04] dark:border-white/[0.06]">
+            <div class="text-[12px] text-iosGray font-medium">Aktywne błędy / Notatki</div>
+            <div class="text-[28px] font-bold mt-1 ${mistakeCount > 0 ? 'text-iosRed dark:text-iosRedDark' : 'text-iosGreen dark:text-iosGreenDark'}">${mistakeCount} <span class="text-[16px] text-amber-500">/ ${notesCount}</span></div>
+            <div class="text-[11px] text-iosGray mt-0.5">Do poprawy / Z notatką</div>
+          </div>
+        </section>
+
+        <!-- Wyniki według działów egzaminacyjnych MED.01 -->
+        <section class="bg-iosCard dark:bg-iosCardDark rounded-ios p-4 shadow-sm border border-black/[0.04] dark:border-white/[0.06] space-y-3.5">
+          <h3 class="text-[15px] font-bold">Wyniki w działach MED.01</h3>
+          <div class="space-y-3">
+            ${CATEGORIES.map(cat => {
+              const cStat = appState.stats.byCategory[cat] || { answered: 0, correct: 0 };
+              const pct = cStat.answered > 0 ? Math.round((cStat.correct / cStat.answered) * 100) : 0;
+              const barColor = cStat.answered === 0
+                ? 'bg-zinc-300 dark:bg-zinc-700'
+                : (pct >= 75 ? 'bg-iosGreen dark:bg-iosGreenDark' : (pct >= 50 ? 'bg-iosBlue dark:bg-iosBlueDark' : 'bg-iosRed dark:bg-iosRedDark'));
+              return `
+                <div>
+                  <div class="flex items-center justify-between text-[13px] mb-1">
+                    <span class="font-semibold truncate pr-2">${escapeHtml(CATEGORY_SHORT[cat] || cat)}</span>
+                    <span class="text-iosGray font-medium flex-shrink-0">
+                      ${cStat.answered > 0 ? `${pct}% (${cStat.correct}/${cStat.answered})` : 'Brak prób'}
+                    </span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-black/[0.06] dark:bg-white/[0.1] overflow-hidden">
+                    <div class="h-full rounded-full ${barColor} transition-all duration-500" style="width: ${cStat.answered > 0 ? Math.max(pct, 4) : 0}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- Historia symulacji egzaminów CKE -->
+        <section class="bg-iosCard dark:bg-iosCardDark rounded-ios p-4 shadow-sm border border-black/[0.04] dark:border-white/[0.06] space-y-3">
+          <h3 class="text-[15px] font-bold">Historia symulacji egzaminu CKE</h3>
+          ${appState.examHistory.length > 0 ? `
+            <div class="space-y-2">
+              ${appState.examHistory.slice(0, 10).map(ex => {
+                const min = Math.floor((ex.durationSec || 0) / 60);
+                const sec = (ex.durationSec || 0) % 60;
+                return `
+                  <div class="p-3 rounded-2xl bg-iosBg dark:bg-iosElevatedDark flex items-center justify-between gap-2">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-[13px] font-bold">${ex.score}/${ex.total} pkt (${ex.percent}%)</span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                          ex.passed
+                            ? 'bg-iosGreen/15 text-emerald-700 dark:text-iosGreenDark'
+                            : 'bg-iosRed/15 text-iosRed dark:text-iosRedDark'
+                        }">
+                          ${ex.passed ? 'ZDANY' : 'NIEZDANY'}
+                        </span>
+                      </div>
+                      <div class="text-[11px] text-iosGray mt-0.5">${escapeHtml(ex.date)} • Czas: ${min}m ${sec}s</div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : `
+            <p class="text-[13px] text-iosGray leading-relaxed">
+              Nie ukończono jeszcze żadnej pełnej symulacji egzaminu CKE. Uruchom ją w zakładce „Start”.
+            </p>
+          `}
+        </section>
+
+        <!-- Reset postępów -->
+        <button id="resetProgressBtn" type="button" class="ios-tap w-full py-3.5 rounded-2xl bg-iosCard dark:bg-iosCardDark text-iosRed dark:text-iosRedDark font-semibold text-[14px] border border-black/[0.05] dark:border-white/[0.08] shadow-sm">
+          Zresetuj wszystkie statystyki i błędy
+        </button>
+      `;
+    }
+
+    function bindStatsEvents() {
+      const resetBtn = document.getElementById('resetProgressBtn');
+      if (resetBtn) {
+        resetBtn.onclick = () => {
+          showIosDialog({
+            title: 'Zresetować cały postęp?',
+            message: 'Usunięte zostaną statystyki odpowiedzi, historia egzaminów oraz dziennik błędów. Własne pytania i notatki pozostaną zachowane.',
+            confirmText: 'Resetuj',
+            cancelText: 'Anuluj',
+            destructive: true,
+            onConfirm: () => {
+              const keepTheme = appState.theme;
+              const keepCustom = appState.customQuestions;
+              const keepNotes = appState.notes;
+              appState = createDefaultState();
+              appState.theme = keepTheme;
+              appState.customQuestions = keepCustom;
+              appState.notes = keepNotes;
+              saveState();
+              updateTabBadges();
+              renderCurrentTab();
+              showToast('Zresetowano statystyki nauki', 'info');
+            }
+          });
+        };
+      }
+    }
+
+    /* =====================================================================
+       9. SILNIK SESJI QUIZU / EGZAMINU CKE Z WŁASNYMI NOTATKAMI POD PYTANIEM
+       ===================================================================== */
+    let activeSession = null;
+
+    function startQuizSession({ mode, category = 'Wszystkie', questionIds = null, title = 'Trening' }) {
+      const allQ = getAllQuestions();
+      let pool = [];
+
+      if (Array.isArray(questionIds) && questionIds.length > 0) {
+        pool = questionIds.map(id => getQuestionById(id)).filter(Boolean);
+      } else if (category !== 'Wszystkie') {
+        pool = allQ.filter(q => q.category === category);
+      } else {
+        pool = [...allQ];
+      }
+
+      if (pool.length === 0) {
+        showToast('Brak pytań w wybranym zestawie', 'warning');
+        return;
+      }
+
+      let shuffled = shuffleArray(pool);
+      if (mode === 'exam') {
+        shuffled = shuffled.slice(0, 40);
+      }
+
+      const preparedQuestions = shuffled.map(prepareSessionQuestion);
+
+      activeSession = {
+        mode, // 'training' | 'exam' | 'mistakes' | 'bookmarks'
+        title,
+        questions: preparedQuestions,
+        currentIndex: 0,
+        answers: {}, // { [qIndex]: selectedShuffledIndex }
+        secondsLeft: mode === 'exam' ? 60 * 60 : 0,
+        startTimeMs: Date.now(),
+        timerInterval: null,
+        finished: false,
+        reviewFilter: 'all' // 'all' | 'wrong'
+      };
+
+      if (mode === 'exam') {
+        activeSession.timerInterval = setInterval(() => {
+          if (!activeSession || activeSession.finished) return;
+          activeSession.secondsLeft--;
+          const timerEl = document.getElementById('examTimerDisplay');
+          if (timerEl) {
+            timerEl.textContent = formatSeconds(Math.max(0, activeSession.secondsLeft));
+            if (activeSession.secondsLeft <= 300) {
+              timerEl.classList.add('text-iosRed', 'dark:text-iosRedDark');
+            }
+          }
+          if (activeSession.secondsLeft <= 0) {
+            finishSession(true);
+          }
+        }, 1000);
+      }
+
+      document.getElementById('mainAppContainer').classList.add('hidden');
+      document.getElementById('sessionContainer').classList.remove('hidden');
+      renderSessionView();
+    }
+
+    function formatSeconds(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function recordAnswerOutcome(question, selectedShuffledIndex, isCorrect, isMistakeMode) {
+      appState.stats.totalAnswered++;
+      if (isCorrect) appState.stats.totalCorrect++;
+
+      if (!appState.stats.answeredIds.includes(question.id)) {
+        appState.stats.answeredIds.push(question.id);
+      }
+
+      if (!appState.stats.byCategory[question.category]) {
+        appState.stats.byCategory[question.category] = { answered: 0, correct: 0 };
+      }
+      appState.stats.byCategory[question.category].answered++;
+      if (isCorrect) {
+        appState.stats.byCategory[question.category].correct++;
+      }
+
+      if (!isCorrect) {
+        const wrongText = selectedShuffledIndex !== null && selectedShuffledIndex !== undefined
+          ? question.shuffledOptions[selectedShuffledIndex]
+          : 'Brak odpowiedzi';
+        const prev = appState.mistakes[question.id];
+        appState.mistakes[question.id] = {
+          count: prev ? prev.count + 1 : 1,
+          lastWrongText: wrongText,
+          lastTimestamp: Date.now()
+        };
+      } else if (isMistakeMode && appState.autoRemoveMastered && appState.mistakes[question.id]) {
+        delete appState.mistakes[question.id];
+      }
+
+      saveState();
+      updateTabBadges();
+    }
+
+    function closeSessionAndReturn() {
+      if (activeSession && activeSession.timerInterval) {
+        clearInterval(activeSession.timerInterval);
+      }
+      activeSession = null;
+      document.getElementById('examNavSheetOverlay').classList.add('hidden');
+      document.getElementById('sessionContainer').classList.add('hidden');
+      document.getElementById('mainAppContainer').classList.remove('hidden');
+      renderCurrentTab();
+    }
+
+    function finishSession(autoTimeout = false) {
+      if (!activeSession || activeSession.finished) return;
+      if (activeSession.timerInterval) {
+        clearInterval(activeSession.timerInterval);
+      }
+      activeSession.finished = true;
+
+      if (activeSession.mode === 'exam') {
+        let score = 0;
+        activeSession.questions.forEach((q, idx) => {
+          const chosen = activeSession.answers[idx];
+          const hasAnswered = chosen !== undefined;
+          const isCorrect = hasAnswered && chosen === q.shuffledCorrectIndex;
+          if (isCorrect) score++;
+          recordAnswerOutcome(q, hasAnswered ? chosen : null, isCorrect, false);
+        });
+
+        const total = activeSession.questions.length;
+        const percent = Math.round((score / total) * 100);
+        const passed = percent >= 50;
+        const durationSec = Math.max(1, Math.round((Date.now() - activeSession.startTimeMs) / 1000));
+
+        appState.examHistory.unshift({
+          id: `exam-${Date.now()}`,
+          date: new Date().toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+          score,
+          total,
+          percent,
+          passed,
+          durationSec
+        });
+        saveState();
+        if (autoTimeout) {
+          showToast('Czas egzaminu upłynął! Arkusz został oceniony.', 'warning');
+        }
+      }
+
+      renderSessionView();
+    }
+
+    function renderSessionView() {
+      const container = document.getElementById('sessionContainer');
+      if (!activeSession) return;
+
+      if (activeSession.finished) {
+        container.innerHTML = renderSessionSummary();
+        bindSessionSummaryEvents();
+        return;
+      }
+
+      const idx = activeSession.currentIndex;
+      const total = activeSession.questions.length;
+      const q = activeSession.questions[idx];
+      const chosenIdx = activeSession.answers[idx];
+      const isAnswered = chosenIdx !== undefined;
+      const isExam = activeSession.mode === 'exam';
+      const showFeedback = !isExam && isAnswered;
+      const isBookmarked = appState.bookmarks.includes(q.id);
+      const existingNote = getQuestionNote(q.id);
+      const progressPct = Math.round(((idx + 1) / total) * 100);
+      const catClass = CATEGORY_COLORS[q.category] || 'bg-slate-500/10 text-slate-600';
+
+      container.innerHTML = `
+        <!-- Górny pasek sesji z obsługą Dynamic Island / Notch -->
+        <header class="flex-shrink-0 ios-glass ios-header-safe pb-2.5 border-b border-black/[0.06] dark:border-white/[0.08]">
+          <div class="flex items-center justify-between gap-2">
+            <button id="exitSessionBtn" type="button" class="ios-tap text-[15px] font-semibold text-iosBlue dark:text-iosBlueDark py-1 px-1">
+              ✕ Zakończ
+            </button>
+
+            <div class="text-center">
+              <div class="text-[13px] font-bold">${escapeHtml(activeSession.title)}</div>
+              <div class="text-[11px] text-iosGray font-medium">Pytanie ${idx + 1} z ${total}</div>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              ${isExam ? `
+                <button id="openExamSheetBtn" type="button" class="ios-tap px-2.5 py-1 rounded-xl bg-black/[0.06] dark:bg-white/[0.1] text-[12px] font-bold flex items-center gap-1">
+                  <span id="examTimerDisplay">${formatSeconds(activeSession.secondsLeft)}</span>
+                  <span class="text-iosGray">▾</span>
+                </button>
+              ` : ''}
+              <button id="toggleBookmarkSessionBtn" type="button" aria-label="Dodaj do zakładek"
+                class="ios-tap w-8 h-8 rounded-full bg-black/[0.05] dark:bg-white/[0.09] flex items-center justify-center text-[18px] ${isBookmarked ? 'text-amber-500' : 'text-iosGray'}">
+                ${isBookmarked ? '★' : '☆'}
+              </button>
+            </div>
+          </div>
+
+          <!-- Pasek postępu iOS -->
+          <div class="w-full h-1.5 rounded-full bg-black/[0.07] dark:bg-white/[0.1] mt-2.5 overflow-hidden">
+            <div class="h-full rounded-full bg-iosBlue dark:bg-iosBlueDark transition-all duration-300" style="width: ${progressPct}%"></div>
+          </div>
+        </header>
+
+        <!-- Treść pytania i odpowiedzi (dedykowany obszar przewijania) -->
+        <div id="sessionScrollBody" class="flex-1 ios-scroll ios-content-pad-x pt-4 pb-6 space-y-4">
+          <div class="bg-iosCard dark:bg-iosCardDark rounded-ios p-4 shadow-sm border border-black/[0.04] dark:border-white/[0.06] space-y-2.5 animate-ios-in">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${catClass}">${escapeHtml(q.category)}</span>
+              ${appState.mistakes[q.id] ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-iosRed/12 text-iosRed dark:text-iosRedDark">Wcześniejszy błąd ×${appState.mistakes[q.id].count}</span>` : ''}
+            </div>
+            <h2 class="text-[17px] font-bold leading-snug text-black dark:text-white">${escapeHtml(q.question)}</h2>
+          </div>
+
+          <!-- Opcje odpowiedzi A, B, C, D -->
+          <div class="space-y-2.5">
+            ${q.shuffledOptions.map((optText, optIdx) => {
+              const letter = ['A', 'B', 'C', 'D'][optIdx];
+              let cardStyle = 'bg-iosCard dark:bg-iosCardDark border-black/[0.06] dark:border-white/[0.08] text-black dark:text-white';
+              let badgeStyle = 'bg-iosBg dark:bg-iosElevatedDark text-zinc-700 dark:text-zinc-200';
+              let statusIcon = '';
+
+              if (isExam) {
+                if (chosenIdx === optIdx) {
+                  cardStyle = 'bg-iosBlue/12 dark:bg-iosBlueDark/20 border-iosBlue dark:border-iosBlueDark text-black dark:text-white ring-1 ring-iosBlue dark:ring-iosBlueDark';
+                  badgeStyle = 'bg-iosBlue dark:bg-iosBlueDark text-white';
+                }
+              } else if (showFeedback) {
+                if (optIdx === q.shuffledCorrectIndex) {
+                  cardStyle = 'bg-iosGreen/15 dark:bg-iosGreenDark/20 border-iosGreen dark:border-iosGreenDark text-emerald-950 dark:text-emerald-100';
+                  badgeStyle = 'bg-iosGreen dark:bg-iosGreenDark text-white';
+                  statusIcon = '<span class="text-iosGreen dark:text-iosGreenDark font-bold text-base">✓</span>';
+                } else if (optIdx === chosenIdx) {
+                  cardStyle = 'bg-iosRed/15 dark:bg-iosRedDark/20 border-iosRed dark:border-iosRedDark text-rose-950 dark:text-rose-100';
+                  badgeStyle = 'bg-iosRed dark:bg-iosRedDark text-white';
+                  statusIcon = '<span class="text-iosRed dark:text-iosRedDark font-bold text-base">✕</span>';
+                } else {
+                  cardStyle = 'bg-iosCard/60 dark:bg-iosCardDark/60 border-black/[0.04] dark:border-white/[0.05] opacity-60';
+                }
+              }
+
+              return `
+                <button type="button" data-opt-idx="${optIdx}" ${showFeedback ? 'disabled' : ''}
+                  class="session-opt-btn ios-tap w-full text-left p-3.5 rounded-2xl border transition flex items-start gap-3 shadow-sm ${cardStyle}">
+                  <span class="w-7 h-7 rounded-xl flex items-center justify-center text-[13px] font-bold flex-shrink-0 mt-0.5 ${badgeStyle}">
+                    ${letter}
+                  </span>
+                  <span class="flex-1 text-[14.5px] font-medium leading-snug pt-0.5">${escapeHtml(optText)}</span>
+                  ${statusIcon}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Wyjaśnienie merytoryczne CKE (po odpowiedzi w trybie nauki) -->
+          ${showFeedback ? `
+            <div class="rounded-ios p-4 border animate-ios-in ${
+              chosenIdx === q.shuffledCorrectIndex
+                ? 'bg-iosGreen/[0.1] dark:bg-iosGreenDark/[0.15] border-iosGreen/25'
+                : 'bg-iosRed/[0.09] dark:bg-iosRedDark/[0.14] border-iosRed/25'
+            }">
+              <div class="flex items-center gap-2 font-bold text-[14px] mb-1.5 ${
+                chosenIdx === q.shuffledCorrectIndex
+                  ? 'text-emerald-700 dark:text-iosGreenDark'
+                  : 'text-iosRed dark:text-iosRedDark'
+              }">
+                <span>${chosenIdx === q.shuffledCorrectIndex ? '✅ Świetnie! Poprawna odpowiedź' : '❌ Błędna odpowiedź (zapisano do powtórki)'}</span>
+              </div>
+              <p class="text-[13px] text-zinc-700 dark:text-zinc-200 leading-relaxed">
+                ${escapeHtml(q.explanation)}
+              </p>
+            </div>
+          ` : ''}
+
+          <!-- WŁASNA NOTATKA DO PYTANIA (bez zoomu na iOS dzięki 16px) -->
+          <div class="bg-iosCard dark:bg-iosCardDark rounded-ios p-3.5 shadow-sm border border-black/[0.04] dark:border-white/[0.06] space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="sessionNoteTextarea" class="text-[12px] font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1">
+                <span>📝 Moja notatka do pytania</span>
+              </label>
+              <span id="sessionNoteStatus" class="text-[11px] text-iosGray">${existingNote ? 'Zapisano' : 'Opcjonalna'}</span>
+            </div>
+            <textarea id="sessionNoteTextarea" rows="2" placeholder="Dopisz własny komentarz, skojarzenie lub skrót..."
+              class="w-full p-2.5 rounded-xl bg-iosBg dark:bg-iosElevatedDark text-black dark:text-white border border-black/[0.06] dark:border-white/[0.08] focus:outline-none focus:ring-2 focus:ring-amber-500">${escapeHtml(existingNote)}</textarea>
+          </div>
+        </div>
+
+        <!-- Dolny pasek akcji sesji z obsługą Home Indicator -->
+        <footer class="flex-shrink-0 ios-glass ios-tabbar-safe pt-3 px-4 border-t border-black/[0.08] dark:border-white/[0.1]">
+          <div class="flex items-center gap-2.5">
+            ${idx > 0 ? `
+              <button id="prevQuestionBtn" type="button" class="ios-tap py-3.5 px-4 rounded-2xl bg-black/[0.06] dark:bg-white/[0.1] font-semibold text-[14px]">
+                ← Wstecz
+              </button>
+            ` : ''}
+
+            ${isExam ? `
+              ${idx < total - 1 ? `
+                <button id="nextQuestionBtn" type="button" class="ios-tap flex-1 py-3.5 px-5 rounded-2xl bg-iosBlue dark:bg-iosBlueDark text-white font-bold text-[15px] shadow-sm">
+                  Następne pytanie →
+                </button>
+              ` : `
+                <button id="submitExamBtn" type="button" class="ios-tap flex-1 py-3.5 px-5 rounded-2xl bg-iosGreen dark:bg-iosGreenDark text-white font-bold text-[15px] shadow-sm">
+                  Zakończ i oceń arkusz
+                </button>
+              `}
+            ` : `
+              ${isAnswered ? `
+                <button id="nextQuestionBtn" type="button" class="ios-tap flex-1 py-3.5 px-5 rounded-2xl bg-iosBlue dark:bg-iosBlueDark text-white font-bold text-[15px] shadow-sm">
+                  ${idx < total - 1 ? 'Następne pytanie →' : 'Zobacz podsumowanie'}
+                </button>
+              ` : `
+                <div class="flex-1 py-3.5 text-center text-[13px] font-medium text-iosGray">
+                  Wybierz jedną z odpowiedzi A–D
+                </div>
+              `}
+            `}
+          </div>
+        </footer>
+      `;
+
+      bindSessionEvents();
+    }
+
+    function bindSessionEvents() {
+      const q = activeSession.questions[activeSession.currentIndex];
+      const isExam = activeSession.mode === 'exam';
+
+      document.getElementById('exitSessionBtn').onclick = () => {
+        showIosDialog({
+          title: 'Przerwać bieżącą sesję?',
+          message: isExam
+            ? 'Twój arkusz egzaminacyjny nie zostanie zapisany w historii.'
+            : 'Dotychczas udzielone odpowiedzi zostały już zapisane w statystykach.',
+          confirmText: 'Zakończ sesję',
+          cancelText: 'Kontynuuj',
+          destructive: true,
+          onConfirm: closeSessionAndReturn
+        });
+      };
+
+      document.getElementById('toggleBookmarkSessionBtn').onclick = () => {
+        const exists = appState.bookmarks.includes(q.id);
+        if (exists) {
+          appState.bookmarks = appState.bookmarks.filter(b => b !== q.id);
+          showToast('Usunięto z zakładek', 'info');
+        } else {
+          appState.bookmarks.push(q.id);
+          showToast('Dodano do zakładek ★', 'success');
+        }
+        saveState();
+        renderSessionView();
+      };
+
+      // Automatyczny zapis własnej notatki do pytania bez przerywania sesji
+      const noteArea = document.getElementById('sessionNoteTextarea');
+      const noteStatus = document.getElementById('sessionNoteStatus');
+      if (noteArea) {
+        noteArea.addEventListener('input', () => {
+          setQuestionNote(q.id, noteArea.value);
+          if (noteStatus) {
+            noteStatus.textContent = noteArea.value.trim() ? 'Zapisano ✓' : 'Opcjonalna';
+          }
+        });
+      }
+
+      document.querySelectorAll('.session-opt-btn').forEach(btn => {
+        btn.onclick = () => {
+          const optIdx = Number(btn.dataset.optIdx);
+          if (!isExam && activeSession.answers[activeSession.currentIndex] !== undefined) return;
+
+          activeSession.answers[activeSession.currentIndex] = optIdx;
+
+          if (!isExam) {
+            const isCorrect = optIdx === q.shuffledCorrectIndex;
+            recordAnswerOutcome(q, optIdx, isCorrect, activeSession.mode === 'mistakes');
+          }
+
+          renderSessionView();
+          if (!isExam) {
+            const body = document.getElementById('sessionScrollBody');
+            if (body) {
+              setTimeout(() => body.scrollTo({ top: body.scrollHeight, behavior: 'smooth' }), 60);
+            }
+          }
+        };
+      });
+
+      const prevBtn = document.getElementById('prevQuestionBtn');
+      if (prevBtn) {
+        prevBtn.onclick = () => {
+          if (activeSession.currentIndex > 0) {
+            activeSession.currentIndex--;
+            renderSessionView();
+          }
+        };
+      }
+
+      const nextBtn = document.getElementById('nextQuestionBtn');
+      if (nextBtn) {
+        nextBtn.onclick = () => {
+          if (activeSession.currentIndex < activeSession.questions.length - 1) {
+            activeSession.currentIndex++;
+            renderSessionView();
+          } else {
+            finishSession(false);
+          }
+        };
+      }
+
+      const submitExamBtn = document.getElementById('submitExamBtn');
+      if (submitExamBtn) {
+        submitExamBtn.onclick = () => {
+          const answeredCount = Object.keys(activeSession.answers).length;
+          const total = activeSession.questions.length;
+          const unanswered = total - answeredCount;
+          showIosDialog({
+            title: 'Zakończyć egzamin CKE?',
+            message: unanswered > 0
+              ? `Nie udzielono odpowiedzi na ${unanswered} z ${total} pytań. Niezaznaczone pytania będą policzone jako błędne.`
+              : `Udzielono odpowiedzi na wszystkie ${total} pytań. Czy chcesz sprawdzić wynik?`,
+            confirmText: 'Sprawdź wynik',
+            cancelText: 'Wróć do arkusza',
+            onConfirm: () => finishSession(false)
+          });
+        };
+      }
+
+      const openSheetBtn = document.getElementById('openExamSheetBtn');
+      if (openSheetBtn) {
+        openSheetBtn.onclick = openExamNavigationSheet;
+      }
+    }
+
+    function openExamNavigationSheet() {
+      const overlay = document.getElementById('examNavSheetOverlay');
+      const sheet = document.getElementById('examNavSheet');
+      const total = activeSession.questions.length;
+
+      sheet.innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-[17px] font-bold">Mapa pytań egzaminu (${Object.keys(activeSession.answers).length}/${total})</h3>
+          <button id="closeExamSheetBtn" type="button" class="w-8 h-8 rounded-full bg-black/[0.06] dark:bg-white/[0.1] flex items-center justify-center text-sm font-bold">✕</button>
+        </div>
+        <div class="grid grid-cols-5 gap-2 mb-5">
+          ${activeSession.questions.map((_, i) => {
+            const answered = activeSession.answers[i] !== undefined;
+            const isCurrent = i === activeSession.currentIndex;
+            return `
+              <button type="button" data-jump-idx="${i}"
+                class="jump-q-btn py-2.5 rounded-xl text-[13px] font-bold border transition ${
+                  isCurrent
+                    ? 'bg-iosBlue dark:bg-iosBlueDark text-white border-transparent'
+                    : (answered
+                      ? 'bg-iosGreen/15 dark:bg-iosGreenDark/20 text-emerald-800 dark:text-emerald-200 border-iosGreen/30'
+                      : 'bg-iosBg dark:bg-iosElevatedDark text-iosGray border-transparent')
+                }">
+                ${i + 1}
+              </button>
+            `;
+          }).join('')}
+        </div>
+        <button id="sheetFinishExamBtn" type="button" class="w-full py-3.5 rounded-2xl bg-iosGreen dark:bg-iosGreenDark text-white font-bold text-[15px]">
+          Zakończ i oceń egzamin
+        </button>
+      `;
+
+      overlay.classList.remove('hidden');
+
+      document.getElementById('closeExamSheetBtn').onclick = () => overlay.classList.add('hidden');
+      overlay.onclick = (e) => {
+        if (e.target === overlay) overlay.classList.add('hidden');
+      };
+
+      document.querySelectorAll('.jump-q-btn').forEach(btn => {
+        btn.onclick = () => {
+          activeSession.currentIndex = Number(btn.dataset.jumpIdx);
+          overlay.classList.add('hidden');
+          renderSessionView();
+        };
+      });
+
+      document.getElementById('sheetFinishExamBtn').onclick = () => {
+        overlay.classList.add('hidden');
+        finishSession(false);
+      };
+    }
+
+    /* =====================================================================
+       10. EKRAN PODSUMOWANIA SESJI (RAPORT PO ZAKOŃCZENIU QUIZU / EGZAMINU)
+       ===================================================================== */
+    function renderSessionSummary() {
+      const total = activeSession.questions.length;
+      let score = 0;
+      const reviewItems = activeSession.questions.map((q, idx) => {
+        const chosen = activeSession.answers[idx];
+        const hasAnswered = chosen !== undefined;
+        const isCorrect = hasAnswered && chosen === q.shuffledCorrectIndex;
+        if (isCorrect) score++;
+        return { q, idx, chosen, hasAnswered, isCorrect };
+      });
+
+      const percent = Math.round((score / total) * 100);
+      const isExam = activeSession.mode === 'exam';
+      const passed = percent >= 50;
+      const wrongCount = total - score;
+      const visibleItems = activeSession.reviewFilter === 'wrong'
+        ? reviewItems.filter(item => !item.isCorrect)
+        : reviewItems;
+
+      return `
+        <header class="flex-shrink-0 ios-glass ios-header-safe pb-3 border-b border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between">
+          <h2 class="text-[18px] font-bold">Podsumowanie sesji</h2>
+          <button id="summaryCloseTopBtn" type="button" class="ios-tap text-[15px] font-semibold text-iosBlue dark:text-iosBlueDark">Gotowe</button>
+        </header>
+
+        <div class="flex-1 ios-scroll ios-content-pad-x pt-4 pb-6 space-y-4">
+          <!-- Karta wyniku -->
+          <div class="bg-iosCard dark:bg-iosCardDark rounded-ios p-5 text-center shadow-sm border border-black/[0.04] dark:border-white/[0.06] animate-ios-in">
+            <div class="text-4xl mb-2">${passed ? '🎓' : '📚'}</div>
+            ${isExam ? `
+              <span class="inline-block text-[12px] font-bold px-3 py-1 rounded-full mb-2 ${
+                passed
+                  ? 'bg-iosGreen/15 text-emerald-700 dark:text-iosGreenDark'
+                  : 'bg-iosRed/15 text-iosRed dark:text-iosRedDark'
+              }">
+                ${passed ? 'EGZAMIN ZDANY (≥ 50%)' : 'EGZAMIN NIEZDANY (< 50%)'}
+              </span>
+            ` : ''}
+            <div class="text-[34px] font-extrabold leading-tight">${score} / ${total} pkt</div>
+            <div class="text-[15px] font-semibold text-iosGray mt-0.5">Skuteczność: ${percent}%</div>
+
+            ${wrongCount > 0 ? `
+              <p class="text-[12.5px] text-iosRed dark:text-iosRedDark font-medium mt-3 bg-iosRed/10 py-2 px-3 rounded-xl">
+                Zapisano ${wrongCount} ${wrongCount === 1 ? 'błąd' : (wrongCount < 5 ? 'błędy' : 'błędów')} w zakładce „Błędy” do ponownego przećwiczenia.
+              </p>
+            ` : `
+              <p class="text-[12.5px] text-emerald-700 dark:text-iosGreenDark font-medium mt-3 bg-iosGreen/12 py-2 px-3 rounded-xl">
+                Bezbłędny wynik! Wszystkie odpowiedzi poprawne.
+              </p>
+            `}
+          </div>
+
+          <!-- Filtr przeglądu odpowiedzi -->
+          <div class="bg-black/[0.06] dark:bg-white/[0.1] p-1 rounded-xl grid grid-cols-2 gap-1">
+            <button type="button" data-rev-filter="all" class="rev-filter-btn py-1.5 rounded-lg text-[13px] font-semibold ${
+              activeSession.reviewFilter === 'all' ? 'bg-iosCard dark:bg-iosElevatedDark shadow-sm' : 'text-iosGray'
+            }">
+              Wszystkie (${total})
+            </button>
+            <button type="button" data-rev-filter="wrong" class="rev-filter-btn py-1.5 rounded-lg text-[13px] font-semibold ${
+              activeSession.reviewFilter === 'wrong' ? 'bg-iosCard dark:bg-iosElevatedDark shadow-sm' : 'text-iosGray'
+            }">
+              Tylko błędne (${wrongCount})
+            </button>
+          </div>
+
+          <!-- Lista pytań z wyjaśnieniami -->
+          <div class="space-y-3">
+            ${visibleItems.map(({ q, idx, chosen, hasAnswered, isCorrect }) => {
+              const userText = hasAnswered ? q.shuffledOptions[chosen] : 'Nie udzielono odpowiedzi';
+              const correctText = q.shuffledOptions[q.shuffledCorrectIndex];
+              const noteText = getQuestionNote(q.id);
+              return `
+                <article class="bg-iosCard dark:bg-iosCardDark rounded-ios p-4 shadow-sm border border-black/[0.04] dark:border-white/[0.06] space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold text-iosGray">Pytanie #${idx + 1}</span>
+                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
+                      isCorrect
+                        ? 'bg-iosGreen/15 text-emerald-700 dark:text-iosGreenDark'
+                        : 'bg-iosRed/15 text-iosRed dark:text-iosRedDark'
+                    }">
+                      ${isCorrect ? '✓ Poprawnie' : '✕ Błędnie'}
+                    </span>
+                  </div>
+                  <p class="text-[14px] font-semibold leading-snug">${escapeHtml(q.question)}</p>
+                  ${!isCorrect ? `
+                    <div class="p-2.5 rounded-xl bg-iosRed/[0.08] text-[12px]">
+                      <span class="font-bold text-iosRed dark:text-iosRedDark">Twoja odpowiedź: </span>${escapeHtml(userText)}
+                    </div>
+                  ` : ''}
+                  <div class="p-2.5 rounded-xl bg-iosGreen/[0.1] text-[12px]">
+                    <span class="font-bold text-emerald-700 dark:text-iosGreenDark">Poprawna odpowiedź: </span>${escapeHtml(correctText)}
+                  </div>
+                  ${noteText ? `
+                    <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-[12px]">
+                      <span class="font-bold text-amber-600 dark:text-amber-400">📝 Notatka: </span>${escapeHtml(noteText)}
+                    </div>
+                  ` : ''}
+                  <p class="text-[12px] text-zinc-600 dark:text-zinc-300 leading-relaxed bg-iosBg dark:bg-iosElevatedDark p-3 rounded-xl">
+                    ${escapeHtml(q.explanation)}
+                  </p>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <footer class="flex-shrink-0 ios-glass ios-tabbar-safe pt-3 px-4 border-t border-black/[0.08] dark:border-white/[0.1] flex gap-2.5">
+          ${wrongCount > 0 ? `
+            <button id="retrySessionMistakesBtn" type="button" class="ios-tap flex-1 py-3.5 px-4 rounded-2xl bg-iosRed dark:bg-iosRedDark text-white font-bold text-[14px]">
+              Popraw błędne (${wrongCount})
+            </button>
+          ` : ''}
+          <button id="summaryDoneBtn" type="button" class="ios-tap flex-1 py-3.5 px-4 rounded-2xl bg-iosBlue dark:bg-iosBlueDark text-white font-bold text-[14px]">
+            Wróć do menu
+          </button>
+        </footer>
+      `;
+    }
+
+    function bindSessionSummaryEvents() {
+      document.getElementById('summaryCloseTopBtn').onclick = closeSessionAndReturn;
+      document.getElementById('summaryDoneBtn').onclick = closeSessionAndReturn;
+
+      document.querySelectorAll('.rev-filter-btn').forEach(btn => {
+        btn.onclick = () => {
+          activeSession.reviewFilter = btn.dataset.revFilter;
+          renderSessionView();
+        };
+      });
+
+      const retryBtn = document.getElementById('retrySessionMistakesBtn');
+      if (retryBtn) {
+        retryBtn.onclick = () => {
+          const wrongIds = activeSession.questions
+            .filter((q, idx) => activeSession.answers[idx] !== q.shuffledCorrectIndex)
+            .map(q => q.id);
+          if (wrongIds.length > 0) {
+            startQuizSession({
+              mode: 'mistakes',
+              questionIds: wrongIds,
+              title: 'Poprawa Błędów'
+            });
+          }
+        };
+      }
+    }
+
+    /* =====================================================================
+       11. INICJALIZACJA APLIKACJI
+       ===================================================================== */
+    function initApp() {
+      initIosZoomGuards();
+      applyTheme(appState.theme);
+
+      const themeBtn = document.getElementById('themeToggleBtn');
+      if (themeBtn) {
+        themeBtn.onclick = () => {
+          applyTheme(appState.theme === 'dark' ? 'light' : 'dark');
+        };
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.onclick = () => switchTab(btn.dataset.tab);
+      });
+
+      switchTab('learn');
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
